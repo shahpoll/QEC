@@ -164,6 +164,7 @@ def write_reading(lesson, lessons, github, output):
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(lesson.title)} | Quantum Error Correction</title>
+<link rel="icon" href="{relative('experiments/favicon.ico', current)}">
 <link rel="stylesheet" href="{relative('readings.css', current)}">
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
 </head><body><nav aria-label="Guide navigation">{' '.join(navigation)}</nav>
