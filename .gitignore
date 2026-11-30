@@ -1,0 +1,22 @@
+# The public guide consists of the readings, notebook sources and local runner.
+/*
+!/.gitignore
+!/README.md
+!/STUDY_PLAN.md
+!/requirements.txt
+!/start_lessons.py
+!/lessons/
+/lessons/*
+!/lessons/[0-9][0-9]_*.md
+!/notebooks/
+/notebooks/*
+!/notebooks/[0-9][0-9]_*.py
+!/notebooks/shor_code.py
+!/scripts/
+/scripts/*
+!/scripts/build_site.py
+!/.github/
+/.github/*
+!/.github/workflows/
+/.github/workflows/*
+!/.github/workflows/pages.yml
