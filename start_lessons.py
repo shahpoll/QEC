@@ -1,6 +1,8 @@
 """Start the local marimo guide. Press Control+C to stop the servers started here."""
 
+import argparse
 from http.client import HTTPConnection
+import os
 from pathlib import Path
 import re
 import signal
@@ -22,6 +24,8 @@ def is_serving(notebook, port):
         page = response.read(131072)
     except ConnectionRefusedError:
         return False
+    except TimeoutError:
+        raise SystemExit(f"Port {port} is occupied but did not respond. Check its server.") from None
     finally:
         connection.close()
     filename = re.search(rb"<marimo-filename\b[^>]*>([^<]+)</marimo-filename>", page)
@@ -31,17 +35,28 @@ def is_serving(notebook, port):
 
 
 def main():
-    notebooks = sorted((ROOT / "notebooks").glob("[0-9][0-9]_*.py"))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--investigations", action="store_true",
+                        help="Open the five investigations on ports 2729–2733")
+    labs = parser.parse_args().investigations
+    pattern = "lab_[0-9][0-9]_*.py" if labs else "[0-9][0-9]_*.py"
+    notebooks = sorted((ROOT / "notebooks").glob(pattern))
+    first = 2729 if labs else FIRST_PORT
+    group = "investigations" if labs else "lessons"
+    if not notebooks:
+        raise SystemExit(f"No {group} found")
     servers = []
     try:
         for notebook in notebooks:
-            port = FIRST_PORT + int(notebook.name[:2])
+            port = first + (int(notebook.name[4:6]) - 1 if labs else int(notebook.name[:2]))
             if is_serving(notebook, port):
                 continue
             process = subprocess.Popen(
                 [ROOT / ".venv/bin/marimo", "run", notebook, "--headless",
                  "--host", HOST, "--port", str(port)],
-                cwd=ROOT, stdout=subprocess.DEVNULL,
+                cwd=ROOT, stdout=subprocess.DEVNULL, start_new_session=True,
+                # Parallel launches can race when rotating a shared daily log.
+                env={**os.environ, "XDG_CACHE_HOME": str(ROOT / ".marimo-cache" / str(port))},
             )
             servers.append((notebook, port, process))
 
@@ -52,9 +67,9 @@ def main():
                     raise SystemExit(f"Could not start {notebook.name} on port {port}. See the terminal output above.")
                 time.sleep(0.2)
 
-        print(f"All {len(notebooks)} lessons are open at their usual addresses. Start at http://{HOST}:{FIRST_PORT}/", flush=True)
+        print(f"All {len(notebooks)} {group} are open. Start at http://{HOST}:{first}/", flush=True)
         if servers:
-            print("Keep this terminal open. Press Control+C to stop the lessons started here.", flush=True)
+            print(f"Keep this terminal open. Press Control+C to stop the {group} started here.", flush=True)
             while all(process.poll() is None for _, _, process in servers):
                 time.sleep(1)
             raise SystemExit("A lesson server stopped. Run this command again to reopen the guide.")
@@ -64,8 +79,14 @@ def main():
         for _, _, process in servers:
             if process.poll() is None:
                 process.terminate()
+        # Bound shutdown even if a notebook is stuck closing a connection.
+        deadline = time.monotonic() + 5
         for _, _, process in servers:
-            process.wait()
+            try:
+                process.wait(timeout=max(0, deadline - time.monotonic()))
+            except subprocess.TimeoutExpired:
+                process.kill()
+                process.wait()
 
 
 if __name__ == "__main__":

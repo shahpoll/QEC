@@ -27,11 +27,17 @@ The $ZZ$ helper still reads 0. We can work out the other reading by hand. $XX$ e
 
 The $Y$ row combines a swap with a sign change. We use $Y|0\rangle=i|1\rangle$ and $Y|1\rangle=-i|0\rangle$, where $i^2=-1$. On wire 1 this gives $i(|10\rangle-|01\rangle)/\sqrt2=-i|\Psi^-\rangle$. The digits disagree in both 0/1 strings. Applying $XX$ swaps the two strings and reverses the overall sign, so the plus/minus parity is also odd. The common factor $-i$ has magnitude one and leaves all outcome probabilities unchanged. [Devitt et al., §II.A, Eq. (3), p. 3](https://arxiv.org/pdf/0905.2794v4#page=3) · [Bell-state eigenvalues, §VII, Eqs. (46)–(47), p. 13](https://arxiv.org/pdf/0905.2794v4#page=13)
 
+### Comparing conventions
+
+[Devitt, Munro and Nemoto, Eq. (47), p. 13](https://arxiv.org/pdf/0905.2794v4#page=13) list $-XX$ and $+ZZ$ as the operators that leave $\Phi^-$ unchanged. So the eigenvalues of $XX$ and $ZZ$ are $-1$ and $+1$. Reading those checks in their order gives **10**. Writing the same answers in our order, $ZZ$ then $XX$, gives **01**.
+
+The columns of the $Y$ matrix in [Spencer et al., version 1, Eq. (2.28), p. 14](https://arxiv.org/pdf/2605.29137v1#page=14) are $(0,i)$ and $(-i,0)$. These give the two actions on $|0\rangle$ and $|1\rangle$ used above. The paragraph below that equation reverses both signs. Using $-Y$ in place of $Y$ changes only the overall phase in this table. Inside the rotation in [Lesson 11](11_coherent_rotation.md), that sign would reverse the rotation angle.
+
 ## Does it matter which helper goes first?
 
 On one wire, exchanging the order of $X$ and $Z$ introduces a minus sign. Here the exchange happens on **both** wires. The two minus signs multiply to $+1$, so $(ZZ)(XX)=(XX)(ZZ)$. Operators with this property **commute**. Their joint parity measurements can be taken in either order. Each chosen error here leaves a Bell state with definite values for both checks, so neither measurement changes that Bell state. [Roffe, Appendix D, Eq. (D2), p. 29](https://arxiv.org/pdf/1907.11157v1#page=29)
 
-With **Z on 1**, use **Reveal helper readings and Bell state** to see which helper reports disagreement. If **Physical check order** changes to **XX then ZZ**, the first helper now gives 1 and the second gives 0. Under the usual column labels ($ZZ$, $XX$), the result is still **01**. The other errors allow the same comparison. [Run Lesson 8 on localhost](http://127.0.0.1:2725) · [Notebook source](../notebooks/08_bell_parity.py)
+With **Z on 1**, use **Reveal helper readings and Bell state** to see which helper reports disagreement. If **Physical check order** changes to **XX then ZZ**, the first helper now gives 1 and the second gives 0. Under the usual column labels ($ZZ$, $XX$), the result is still **01**. The other errors allow the same comparison. [Run the experiment](https://shahpoll.github.io/QEC/experiments/08_bell_parity.html) · [Notebook source](../notebooks/08_bell_parity.py)
 
 ### Why do both wire flips give 10?
 

@@ -39,7 +39,7 @@ $$
 
 Each amplitude belongs to a whole nine-wire term. Imagine that a plus input had instead made three independent copies of $(G_++G_-)/\sqrt{2}$. Their product would contain mixed terms such as $G_+G_+G_-$. Our circuit gives only the two combinations in the table. [Roffe, §4.6, Eqs. (41)–(43), p. 15](https://arxiv.org/pdf/1907.11157v1#page=15)
 
-What amplitude should the word 000 000 000 have? For either the zero or one input it is $1/\sqrt{8}$, and there are eight nonzero words in the 0/1 basis. For a plus input the two contributions add to $(1/\sqrt{8}+1/\sqrt{8})/\sqrt{2}=1/2$. For minus they cancel. **Reveal encoded amplitudes** shows the calculation for the selected input. [Local experiment](http://127.0.0.1:2726/) · [Notebook source](../notebooks/09_shor_encoding.py)
+What amplitude should the word 000 000 000 have? For either the zero or one input it is $1/\sqrt{8}$, and there are eight nonzero words in the 0/1 basis. For a plus input the two contributions add to $(1/\sqrt{8}+1/\sqrt{8})/\sqrt{2}=1/2$. For minus they cancel. **Reveal encoded amplitudes** shows the calculation for the selected input. [Run the experiment](https://shahpoll.github.io/QEC/experiments/09_shor_encoding.html) · [Notebook source](../notebooks/09_shor_encoding.py)
 
 ## Back to one wire
 

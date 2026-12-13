@@ -41,7 +41,7 @@ Insert a bit flip between the encoder and the helper gates. $X_1$ swaps 0 and 1 
 | Wire 2 | $\alpha\lvert01\rangle+\beta\lvert10\rangle$ | 1 (odd) |
 | Both wires | $\alpha\lvert11\rangle+\beta\lvert00\rangle$ | 0 (even) |
 
-The [detection notebook](../notebooks/05_quantum_bit_flip_detection.py) includes **Unequal with a minus sign** under **Input state**. Here $\alpha=\sqrt{3}/2$ and $\beta=-1/2$, so we can recognize each amplitude as it moves. With **Wire 1** selected under **Bit flip after encoding**, a calculation by hand gives the following state just before we measure the helper.
+The [detection notebook](https://shahpoll.github.io/QEC/experiments/05_quantum_bit_flip_detection.html) includes **Unequal with a minus sign** under **Input state**. Here $\alpha=\sqrt{3}/2$ and $\beta=-1/2$, so we can recognize each amplitude as it moves. With **Wire 1** selected under **Bit flip after encoding**, a calculation by hand gives the following state just before we measure the helper.
 
 $$
 \tfrac{\sqrt{3}}{2}|101\rangle-\tfrac12|011\rangle
@@ -69,4 +69,4 @@ The loop uses the two controls in circuit order. On the term 10 the helper flips
 1. For an undisturbed plus input, what would we learn by measuring the helper? If we measured wire 1 directly instead, what would happen to the superposition?
 2. For the unequal input, which data word carries the larger amplitude after a flip on wire 1? Where does it go after a flip on wire 2? With only the syndrome, could the receiver decide which wire to repair?
 
-[Lesson index](../README.md#reading-together) · [Next · 6. Which wire should we flip back?](06_quantum_bit_flip_correction.md)
+[Notebook source](../notebooks/05_quantum_bit_flip_detection.py) · [Lesson index](../README.md#reading-together) · [Next · 6. Which wire should we flip back?](06_quantum_bit_flip_correction.md)

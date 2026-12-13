@@ -32,15 +32,15 @@ One measurement produces eight whole bits. The angle changes how often each reco
 At 60° there are two **branches**, the two possible data states conditional on the helper record. The receiver chooses its gates from that record alone.
 
 - **00 00 00 00.** The helpers selected the clean component. Given this outcome, the data state is $|-_L\rangle$. It needs no gate.
-- **00 11 00 11.** The helpers selected the $Y_5$ component. The middle pair within the data blocks locates the bit flip on wire 5, so the first repair is $X_5$. The sign pair tells us that block 2 had a phase flip, so the second repair is $Z_4$. On either possible block word, 000 or 111, $Z_4Z_5$ gives an overall factor of $+1$. Using wire 4 for this repair preserves both logical amplitudes. [Roffe, §4.6, Table 4 and same-block phase recovery, p. 16](https://arxiv.org/pdf/1907.11157v1#page=16)
+- **00 11 00 11.** The helpers selected the $Y_5$ component. The digit checks for block 2 read **11**, so the receiver applies $X_5$. The sign checks also read **11**, calling for $Z_4$ in that block. Both repairs come from the same measured branch. On either possible block word, 000 or 111, $Z_4Z_5$ gives an overall factor of $+1$. Using wire 4 for this repair preserves both logical amplitudes. [Roffe, §4.6, Table 4 and same-block phase recovery, p. 16](https://arxiv.org/pdf/1907.11157v1#page=16)
 
 Did the relative minus sign survive? Undoing the encoding and applying a Hadamard to the decoded qubit should give $H|-\rangle=|1\rangle$. The final detector reads 1 on either recovered branch. A direct 0/1 measurement on a fresh decoded qubit would give 0 and 1 equally often for either plus or minus.
 
-## Why can 100 trials give 22 errors when we expect 25?
+## Why did 100 trials give 22 readings of the $Y_5$ record when we expected 25?
 
-At **Rotation angle (degrees)** = 60, **Reveal probabilities and recovery** compares our hand calculation to a calculation on the full nine-wire state. Only outcomes with nonzero probability have a row in the recovery table. [Local experiment](http://127.0.0.1:2728/) · [Notebook source](../notebooks/11_coherent_rotation.py)
+At **Rotation angle (degrees)** = 60, **Reveal probabilities and recovery** compares our hand calculation to a calculation on the full nine-wire state. Only outcomes with nonzero probability have a row in the recovery table. [Run the experiment](https://shahpoll.github.io/QEC/experiments/11_coherent_rotation.html) · [Notebook source](../notebooks/11_coherent_rotation.py)
 
-A probability of $1/4$ predicts an **average** of 25 wire-5 $Y$ readings in 100 trials. A **seed** is the starting number Python uses to generate a reproducible sequence of simulated readings. With **Number of trials** = 100 and **Sample seed** = 7, **Show sampled counts** gives 22 wire-5 $Y$ readings and 78 clean ones. A different seed draws another sample from the same probabilities. At either endpoint the same record occurs on every trial.
+Every trial uses the same 60° rotation. What varies is the measured syndrome. A probability of $1/4$ predicts an **average** of 25 wire-5 $Y$ readings in 100 trials. A **seed** is the starting number Python uses to generate a reproducible sequence of simulated readings. With **Number of trials** = 100 and **Sample seed** = 7, **Show sampled counts** gives 22 wire-5 $Y$ readings and 78 clean ones. A different seed draws another sample from the same probabilities. At either endpoint the same record occurs on every trial.
 
 These lines reproduce the hand calculation at 60°.
 
@@ -58,4 +58,8 @@ Python writes the imaginary unit as `1j`. Its trigonometric functions use radian
 
 **For discussion.** At 90°, which records would be possible and how often would we expect each? Could we use one isolated record to tell whether the angle was 60° or 90°? How would several fresh batches help?
 
-[Lesson index](../README.md#reading-together)
+## What if a second wire flips?
+
+We have kept the checks ideal and disturbed only one wire. Suppose a second wire flips before the helpers arrive. If all eight checks pass after repair, what would convince us that the message survived? Keep your prediction for [the first investigation](../investigations/01_pairs/README.md).
+
+[Lesson index](../README.md#reading-together) · [Investigations](../README.md#investigations)

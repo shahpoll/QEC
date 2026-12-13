@@ -1,4 +1,5 @@
-# The public guide consists of the readings, notebook sources and local runner.
+# Allow only the public guide, calculations, checked results and build tools.
+# Private notes, environments, caches and rendered site stay local.
 /*
 !/.gitignore
 !/README.md
@@ -20,3 +21,20 @@
 !/.github/workflows/
 /.github/workflows/*
 !/.github/workflows/pages.yml
+!/notebooks/lab_[0-9][0-9]_*.py
+!/notebooks/bit_flips.py
+!/notebooks/coherence.py
+!/notebooks/readout.py
+!/notebooks/lattice.py
+!/scripts/check_results.py
+!/scripts/check_site.py
+!/tests/
+/tests/*
+!/tests/test_*.py
+!/investigations/
+/investigations/*
+!/investigations/[0-9][0-9]_*/
+/investigations/*/*
+!/investigations/*/README.md
+!/investigations/*/results.csv
+!/investigations/*/figure.svg

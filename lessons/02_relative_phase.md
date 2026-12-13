@@ -19,7 +19,7 @@ For the first two rows, $|s|^2=|-s|^2=1/2$. Even if we repeat this readout on ma
 
 In the last two rows, $H$ combines the amplitudes before the detector sees them. Its output pair is $\big((a+b)/\sqrt{2},(a-b)/\sqrt{2}\big)$. For $(s,s)$ the sum is $2s$ and the difference is zero. For $(s,-s)$ the sum is zero and the difference is $2s$. Since $2s/\sqrt{2}=1$, a different outcome is certain in each case. This addition and cancellation of amplitudes is **interference**. Applying $H$ and then measuring 0/1 gives a measurement in the **plus/minus basis**. A 0 identifies our incoming plus state and a 1 identifies our incoming minus state. [Spencer et al., §2.3, Eq. (2.29), p. 14](https://arxiv.org/pdf/2605.29137v1#page=14)
 
-In the [relative-phase notebook](../notebooks/02_relative_phase.py), **Apply Z** and **Apply H before readout** select a row. **Show the calculation** follows its amplitudes through the gates. The percentages give the model's chances on each run. With 50% chances, a finite set of trials can still give unequal counts.
+In the [relative-phase notebook](https://shahpoll.github.io/QEC/experiments/02_relative_phase.html), **Apply Z** and **Apply H before readout** select a row. **Show the calculation** follows its amplitudes through the gates. The percentages give the model's chances on each run. With 50% chances, a finite set of trials can still give unequal counts.
 
 ### How does Python update the two amplitudes?
 
@@ -56,4 +56,4 @@ In the notebook, **Suppose the first readout was** lets us choose which recorded
 1. A source promises a plus state or a minus state. Which two rows show how to distinguish them in one ideal reading? Where does each pair of amplitudes cancel?
 2. The detector just read 1. What chance does the same qubit have of giving another 1? What changes if we prepare a fresh $|+\rangle$ before the second readout?
 
-[Lesson index](../README.md#reading-together) · [Next · 3. What does a controlled gate do to two qubits?](03_two_wires.md)
+[Notebook source](../notebooks/02_relative_phase.py) · [Lesson index](../README.md#reading-together) · [Next · 3. What does a controlled gate do to two qubits?](03_two_wires.md)

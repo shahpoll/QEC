@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 470" width="720" height="470" font-family="system-ui,sans-serif" fill="#18364c" role="img">
+<title>When does encoding help?</title><desc>For independent X errors, the encoded curve crosses the bare one near p = 0.13514.</desc>
+<rect width="100%" height="100%" rx="12" fill="#f5f8f9"/>
+<text x="30" y="41" font-size="22" font-weight="600">When does encoding help?</text>
+<text x="30" y="70" font-size="15">Probability of the wrong Y reading on a known +Y input</text>
+<path stroke="#d5dfe3" d="M70,106V396 M70,396H670"/>
+<text x="70" y="420" text-anchor="middle">0.0</text>
+<text x="54" y="401" text-anchor="end">0.0</text>
+<path stroke="#d5dfe3" d="M190,106V396 M70,338H670"/>
+<text x="190" y="420" text-anchor="middle">0.1</text>
+<text x="54" y="343" text-anchor="end">0.1</text>
+<path stroke="#d5dfe3" d="M310,106V396 M70,280H670"/>
+<text x="310" y="420" text-anchor="middle">0.2</text>
+<text x="54" y="285" text-anchor="end">0.2</text>
+<path stroke="#d5dfe3" d="M430,106V396 M70,222H670"/>
+<text x="430" y="420" text-anchor="middle">0.3</text>
+<text x="54" y="227" text-anchor="end">0.3</text>
+<path stroke="#d5dfe3" d="M550,106V396 M70,164H670"/>
+<text x="550" y="420" text-anchor="middle">0.4</text>
+<text x="54" y="169" text-anchor="end">0.4</text>
+<path stroke="#d5dfe3" d="M670,106V396 M70,106H670"/>
+<text x="670" y="420" text-anchor="middle">0.5</text>
+<text x="54" y="111" text-anchor="end">0.5</text>
+<path stroke="#18364c" d="M70,106V396H670" fill="none"/>
+<path stroke="#aa4127" stroke-width="3" stroke-dasharray="8 5" d="M70,396L670,106"/>
+<polyline stroke="#00746b" stroke-width="4" fill="none" points="70.00,396.00 76.00,395.87 82.00,395.48 88.00,394.84 94.00,393.94 100.00,392.80 106.00,391.42 112.00,389.80 118.00,387.95 124.00,385.87 130.00,383.57 136.00,381.05 142.00,378.33 148.00,375.41 154.00,372.29 160.00,368.99 166.00,365.51 172.00,361.86 178.00,358.04 184.00,354.07 190.00,349.96 196.00,345.70 202.00,341.32 208.00,336.81 214.00,332.20 220.00,327.48 226.00,322.66 232.00,317.76 238.00,312.78 244.00,307.73 250.00,302.62 256.00,297.46 262.00,292.25 268.00,287.02 274.00,281.75 280.00,276.47 286.00,271.18 292.00,265.88 298.00,260.60 304.00,255.32 310.00,250.07 316.00,244.85 322.00,239.66 328.00,234.51 334.00,229.42 340.00,224.38 346.00,219.40 352.00,214.50 358.00,209.66 364.00,204.91 370.00,200.24 376.00,195.66 382.00,191.17 388.00,186.78 394.00,182.50 400.00,178.32 406.00,174.25 412.00,170.30 418.00,166.46 424.00,162.74 430.00,159.14 436.00,155.67 442.00,152.32 448.00,149.09 454.00,146.00 460.00,143.03 466.00,140.19 472.00,137.48 478.00,134.90 484.00,132.44 490.00,130.12 496.00,127.92 502.00,125.84 508.00,123.89 514.00,122.07 520.00,120.36 526.00,118.77 532.00,117.29 538.00,115.93 544.00,114.67 550.00,113.52 556.00,112.47 562.00,111.53 568.00,110.67 574.00,109.91 580.00,109.23 586.00,108.63 592.00,108.11 598.00,107.67 604.00,107.29 610.00,106.97 616.00,106.71 622.00,106.50 628.00,106.33 634.00,106.21 640.00,106.12 646.00,106.06 652.00,106.03 658.00,106.01 664.00,106.00 670.00,106.00"/>
+<circle cx="232.17" cy="317.62" r="6" fill="#18364c" stroke="white" stroke-width="2"/>
+<path stroke="#18364c" d="M232.17,317.62L180,250"/>
+<text x="105" y="236" font-weight="600">p ≈ 0.13514</text>
+<path stroke="#00746b" stroke-width="4" d="M91,134h26"/><text x="126" y="139" fill="#00746b" font-weight="600">Shor recovery</text>
+<path stroke="#aa4127" stroke-dasharray="8 5" stroke-width="3" d="M445,257h28"/><text x="480" y="262" fill="#aa4127" font-weight="600">One bare wire</text>
+<text x="370" y="453" text-anchor="middle">Flip probability p per wire</text>
+</svg>

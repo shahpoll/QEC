@@ -15,7 +15,7 @@ The **controlled-NOT** (CNOT) uses qubit 1 as its control and qubit 2 as its tar
 | 10 | 1 | Flips from 0 to 1 | 11 |
 | 11 | 1 | Flips from 1 to 0 | 10 |
 
-The [two-wire notebook](../notebooks/03_two_wires.py) lets us choose a **CNOT input** and check it with **Show CNOT output**. Each row gives the gate's action on one basis state. A superposition follows those same rows, one term at a time. [Roffe, Appendix C.3, p. 28](https://arxiv.org/pdf/1907.11157v1#page=28)
+The [two-wire notebook](https://shahpoll.github.io/QEC/experiments/03_two_wires.html) lets us choose a **CNOT input** and check it with **Show CNOT output**. Each row gives the gate's action on one basis state. A superposition follows those same rows, one term at a time. [Roffe, Appendix C.3, p. 28](https://arxiv.org/pdf/1907.11157v1#page=28)
 
 ## How can two uncertain readings always agree?
 
@@ -71,4 +71,4 @@ The notebook's **Preparation** selector offers **Bell pair** and **Random 00 or 
 1. In the Bell circuit, 10 appears after the first gate. Where does that term go at CNOT, and why is a final 10 impossible in a direct readout?
 2. An unknown source is one of the two preparations in the last table. Which readout setting would make a single 01 decisive? Under that same setting, what could we infer from a single 00?
 
-[Lesson index](../README.md#reading-together) · [Next · 4. Can three bits protect one message?](04_classical_repetition.md)
+[Notebook source](../notebooks/03_two_wires.py) · [Lesson index](../README.md#reading-together) · [Next · 4. Can three bits protect one message?](04_classical_repetition.md)

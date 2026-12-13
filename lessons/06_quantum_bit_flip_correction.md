@@ -16,7 +16,7 @@ The last expression stores one **logical qubit**, the original two amplitudes sh
 
 ## What does a middle-wire flip look like to the helpers?
 
-Each pair gets its own helper initially in 0. Both wires in the pair control a CNOT onto that helper, just as in Lesson 5. We measure both helpers in the 0/1 basis and record the results in the order **(1, 2), then (2, 3)**. Each helper gives 0 for agreement and 1 for disagreement. The two-bit record is the **syndrome**. The selected error happens after encoding and before the checks. All gates and measurements are ideal.
+Each pair gets its own helper initially in 0. Apply two CNOTs in succession, one controlled by each wire in the pair. Both target the same helper, just as in Lesson 5. We measure both helpers in the 0/1 basis and record the results in the order **(1, 2), then (2, 3)**. Each helper gives 0 for agreement and 1 for disagreement. The two-bit record is the **syndrome**. The selected error happens after encoding and before the checks. All gates and measurements are ideal.
 
 Suppose at most one $X$ (bit flip) occurred. A flip on wire 2 changes 000 to 010 and 111 to 101. Which of the two pairs disagrees in 010? What about 101?
 
@@ -29,7 +29,7 @@ Suppose at most one $X$ (bit flip) occurred. A flip on wire 2 changes 000 to 010
 
 Both pairs disagree in 010, and both disagree in 101. The full state after the checks is $(\alpha|010\rangle+\beta|101\rangle)|11\rangle_{\rm helpers}$. Reading the helpers tells us where to act and preserves both data amplitudes. A second $X_2$ returns 010 to 000 and 101 to 111. This restores the encoded state for any $\alpha,\beta$, including the encoded plus state $|+_L\rangle=(|000\rangle+|111\rangle)/\sqrt2$. [Roffe, §3.1, Fig. 3 and Table 2, p. 9](https://arxiv.org/pdf/1907.11157v1#page=9)
 
-The [correction notebook](../notebooks/06_quantum_bit_flip_correction.py) starts with **Plus** as the **Input state** and **No error** under **Error after encoding**. **X on 1**, **X on 2**, and **X on 3** let us compare the three locations. **Reveal syndrome and recovery** shows what the receiver does given only the two helper readings.
+The [correction notebook](https://shahpoll.github.io/QEC/experiments/06_quantum_bit_flip_correction.html) starts with **Plus** as the **Input state** and **No error** under **Error after encoding**. **X on 1**, **X on 2**, and **X on 3** let us compare the three locations. **Reveal syndrome and recovery** shows what the receiver does given only the two helper readings.
 
 ### How does Python choose the recovery wire?
 
@@ -67,4 +67,4 @@ There is also a repeated ket in Eq. (25) of Roffe's version 1. Flipping wire 1 o
 2. Suppose all we know is that the helpers read 01. Which two histories fit? Which input would make a mistaken recovery visible?
 3. Both helpers read 00. Which final readout on a known plus input could still reveal an error?
 
-[Lesson index](../README.md#reading-together) · [Next · 7. How can two helpers see a phase flip?](07_phase_flip_correction.md)
+[Notebook source](../notebooks/06_quantum_bit_flip_correction.py) · [Lesson index](../README.md#reading-together) · [Next · 7. How can two helpers see a phase flip?](07_phase_flip_correction.md)

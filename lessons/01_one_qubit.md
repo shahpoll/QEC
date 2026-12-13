@@ -2,7 +2,7 @@
 
 We prepare one qubit in the state called *ket zero*, send it down a wire, and place a detector at the far end. If nothing disturbs the qubit along the way, **could the detector ever read 1?**
 
-We can change one thing about that journey by inserting a *gate*, an operation on the qubit, before the detector. The four circuits below use the same preparation and the same ideal detector. Only the gates change. We can follow the amplitudes by hand or see them at each step in the [one-qubit notebook](../notebooks/01_one_qubit.py).
+We can change one thing about that journey by inserting a *gate*, an operation on the qubit, before the detector. The four circuits below use the same preparation and the same ideal detector. Only the gates change. We can follow the amplitudes by hand or see them at each step in the [one-qubit notebook](https://shahpoll.github.io/QEC/experiments/01_one_qubit.html).
 
 ## How to read a qubit state
 
@@ -42,4 +42,4 @@ There is a small discrepancy in version 1 of Roffe’s guide. Its Hadamard matri
 
 Suppose two detectors give us different reports. One sits just after the first Hadamard. The other sits at the end of a separate two-Hadamard circuit with nothing between the gates. What readings could each detector record? Now imagine inserting a detector between the gates of that second circuit. Which step of our cancellation argument would change?
 
-[Previous · 0. Before the detector](00_before_the_detector.md) · [Lesson index](../README.md#reading-together) · [Next · 2. What can a minus sign change?](02_relative_phase.md)
+[Previous · 0. Before the detector](00_before_the_detector.md) · [Notebook source](../notebooks/01_one_qubit.py) · [Lesson index](../README.md#reading-together) · [Next · 2. What can a minus sign change?](02_relative_phase.md)

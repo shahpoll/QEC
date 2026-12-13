@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 498" width="660" height="498" font-family="system-ui,sans-serif" fill="#18364c" role="img">
+<title>Two flips and one encoded message</title><desc>The nine pairs in a common block cause a logical Z. The other 27 recover.</desc>
+<rect width="100%" height="100%" rx="12" fill="#f5f8f9"/>
+<text x="30" y="41" font-size="22" font-weight="600">Two flips and one encoded message</text>
+<text x="30" y="70" font-size="15">Each square is one pair of distinct wires. Read each pair once.</text>
+<text text-anchor="middle" x="99" y="106">1</text>
+<text text-anchor="middle" x="62" y="137">1</text>
+<text text-anchor="middle" x="138" y="106">2</text>
+<text text-anchor="middle" x="62" y="176">2</text>
+<text text-anchor="middle" x="177" y="106">3</text>
+<text text-anchor="middle" x="62" y="215">3</text>
+<text text-anchor="middle" x="216" y="106">4</text>
+<text text-anchor="middle" x="62" y="254">4</text>
+<text text-anchor="middle" x="255" y="106">5</text>
+<text text-anchor="middle" x="62" y="293">5</text>
+<text text-anchor="middle" x="294" y="106">6</text>
+<text text-anchor="middle" x="62" y="332">6</text>
+<text text-anchor="middle" x="333" y="106">7</text>
+<text text-anchor="middle" x="62" y="371">7</text>
+<text text-anchor="middle" x="372" y="106">8</text>
+<text text-anchor="middle" x="62" y="410">8</text>
+<text text-anchor="middle" x="411" y="106">9</text>
+<text text-anchor="middle" x="62" y="449">9</text>
+<rect x="121" y="115" width="34" height="34" rx="5" fill="#aa4127"/>
+<text x="138" y="138" fill="white" text-anchor="middle" font-weight="600">Z</text>
+<rect x="160" y="115" width="34" height="34" rx="5" fill="#aa4127"/>
+<text x="177" y="138" fill="white" text-anchor="middle" font-weight="600">Z</text>
+<rect x="199" y="115" width="34" height="34" rx="5" fill="#00746b"/>
+<text x="216" y="138" fill="white" text-anchor="middle" font-weight="600">I</text>
+<rect x="238" y="115" width="34" height="34" rx="5" fill="#00746b"/>
+<text x="255" y="138" fill="white" text-anchor="middle" font-weight="600">I</text>
+<rect x="277" y="115" width="34" height="34" rx="5" fill="#00746b"/>
+<text x="294" y="138" fill="white" text-anchor="middle" font-weight="600">I</text>
+<rect x="316" y="115" width="34" height="34" rx="5" fill="#00746b"/>
+<text x="333" y="138" fill="white" text-anchor="middle" font-weight="600">I</text>
+<rect x="355" y="115" width="34" height="34" rx="5" fill="#00746b"/>
+<text x="372" y="138" fill="white" text-anchor="middle" font-weight="600">I</text>
+<rect x="394" y="115" width="34" height="34" rx="5" fill="#00746b"/>
+<text x="411" y="138" fill="white" text-anchor="middle" font-weight="600">I</text>
+<rect x="160" y="154" width="34" height="34" rx="5" fill="#aa4127"/>
+<text x="177" y="177" fill="white" text-anchor="middle" font-weight="600">Z</text>
+<rect x="199" y="154" width="34" height="34" rx="5" fill="#00746b"/>
+<text x="216" y="177" fill="white" text-anchor="middle" font-weight="600">I</text>
+<rect x="238" y="154" width="34" height="34" rx="5" fill="#00746b"/>
+<text x="255" y="177" fill="white" text-anchor="middle" font-weight="600">I</text>
+<rect x="277" y="154" width="34" height="34" rx="5" fill="#00746b"/>
+<text x="294" y="177" fill="white" text-anchor="middle" font-weight="600">I</text>
+<rect x="316" y="154" width="34" height="34" rx="5" fill="#00746b"/>
+<text x="333" y="177" fill="white" text-anchor="middle" font-weight="600">I</text>
+<rect x="355" y="154" width="34" height="34" rx="5" fill="#00746b"/>
+<text x="372" y="177" fill="white" text-anchor="middle" font-weight="600">I</text>
+<rect x="394" y="154" width="34" height="34" rx="5" fill="#00746b"/>
+<text x="411" y="177" fill="white" text-anchor="middle" font-weight="600">I</text>
+<rect x="199" y="193" width="34" height="34" rx="5" fill="#00746b"/>
+<text x="216" y="216" fill="white" text-anchor="middle" font-weight="600">I</text>
+<rect x="238" y="193" width="34" height="34" rx="5" fill="#00746b"/>
+<text x="255" y="216" fill="white" text-anchor="middle" font-weight="600">I</text>
+<rect x="277" y="193" width="34" height="34" rx="5" fill="#00746b"/>
+<text x="294" y="216" fill="white" text-anchor="middle" font-weight="600">I</text>
+<rect x="316" y="193" width="34" height="34" rx="5" fill="#00746b"/>
+<text x="333" y="216" fill="white" text-anchor="middle" font-weight="600">I</text>
+<rect x="355" y="193" width="34" height="34" rx="5" fill="#00746b"/>
+<text x="372" y="216" fill="white" text-anchor="middle" font-weight="600">I</text>
+<rect x="394" y="193" width="34" height="34" rx="5" fill="#00746b"/>
+<text x="411" y="216" fill="white" text-anchor="middle" font-weight="600">I</text>
+<rect x="238" y="232" width="34" height="34" rx="5" fill="#aa4127"/>
+<text x="255" y="255" fill="white" text-anchor="middle" font-weight="600">Z</text>
+<rect x="277" y="232" width="34" height="34" rx="5" fill="#aa4127"/>
+<text x="294" y="255" fill="white" text-anchor="middle" font-weight="600">Z</text>
+<rect x="316" y="232" width="34" height="34" rx="5" fill="#00746b"/>
+<text x="333" y="255" fill="white" text-anchor="middle" font-weight="600">I</text>
+<rect x="355" y="232" width="34" height="34" rx="5" fill="#00746b"/>
+<text x="372" y="255" fill="white" text-anchor="middle" font-weight="600">I</text>
+<rect x="394" y="232" width="34" height="34" rx="5" fill="#00746b"/>
+<text x="411" y="255" fill="white" text-anchor="middle" font-weight="600">I</text>
+<rect x="277" y="271" width="34" height="34" rx="5" fill="#aa4127"/>
+<text x="294" y="294" fill="white" text-anchor="middle" font-weight="600">Z</text>
+<rect x="316" y="271" width="34" height="34" rx="5" fill="#00746b"/>
+<text x="333" y="294" fill="white" text-anchor="middle" font-weight="600">I</text>
+<rect x="355" y="271" width="34" height="34" rx="5" fill="#00746b"/>
+<text x="372" y="294" fill="white" text-anchor="middle" font-weight="600">I</text>
+<rect x="394" y="271" width="34" height="34" rx="5" fill="#00746b"/>
+<text x="411" y="294" fill="white" text-anchor="middle" font-weight="600">I</text>
+<rect x="316" y="310" width="34" height="34" rx="5" fill="#00746b"/>
+<text x="333" y="333" fill="white" text-anchor="middle" font-weight="600">I</text>
+<rect x="355" y="310" width="34" height="34" rx="5" fill="#00746b"/>
+<text x="372" y="333" fill="white" text-anchor="middle" font-weight="600">I</text>
+<rect x="394" y="310" width="34" height="34" rx="5" fill="#00746b"/>
+<text x="411" y="333" fill="white" text-anchor="middle" font-weight="600">I</text>
+<rect x="355" y="349" width="34" height="34" rx="5" fill="#aa4127"/>
+<text x="372" y="372" fill="white" text-anchor="middle" font-weight="600">Z</text>
+<rect x="394" y="349" width="34" height="34" rx="5" fill="#aa4127"/>
+<text x="411" y="372" fill="white" text-anchor="middle" font-weight="600">Z</text>
+<rect x="394" y="388" width="34" height="34" rx="5" fill="#aa4127"/>
+<text x="411" y="411" fill="white" text-anchor="middle" font-weight="600">Z</text>
+<path fill="none" stroke="#8ea4ae" stroke-dasharray="3 3" d="M196.5,88V229.5H42"/>
+<path fill="none" stroke="#8ea4ae" stroke-dasharray="3 3" d="M313.5,88V346.5H42"/>
+<text x="460" y="150" font-weight="600" fill="#aa4127">Z · sign reversed</text>
+<text x="460" y="174">9 pairs</text>
+<text x="460" y="222" font-weight="600" fill="#00746b">I · restored</text>
+<text x="460" y="246">27 pairs</text>
+<text x="460" y="309" font-size="14">After recovery,</text>
+<text x="460" y="331" font-size="14">all 36 pairs give</text>
+<text x="460" y="353" font-size="14">eight zero checks.</text>
+<text x="100" y="461" font-size="15">Dashed lines separate the three blocks.</text>
+</svg>

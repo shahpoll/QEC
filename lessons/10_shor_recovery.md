@@ -18,9 +18,11 @@ One helper measures the product of six $X$ operators across blocks 1 and 2. For 
 
 We group the eight readings, the **syndrome**, into four pairs. The first three pairs refer to the three blocks in wire order. The last pair contains the two comparisons between blocks. A 0 indicates agreement (eigenvalue $+1$), a 1 disagreement ($-1$). Every clean message gives **00 00 00 00**.
 
+**Reading the paper.** The label on Eq. (44) in [Roffe, version 1, p. 15](https://arxiv.org/pdf/1907.11157v1#page=15) says $[[9,3,3]]$, while Eq. (43) says $[[9,1,3]]$. The numbers give the number of physical qubits, the number of logical qubits and the code distance, in that order. We can check the middle number. The two orthogonal codewords in Eq. (43) span a space of dimension $2=2^1$, so there is one logical qubit. We use $[[9,1,3]]$ and the eight checks listed in Eq. (44).
+
 ## What would a flip on wire 5 change?
 
-We now allow one error after encoding. All gates, helpers, and measurements are ideal. With **Minus** as input, **I** is the clean case. What readings would change for $X$, $Z$, or $Y$ on wire 5? **Reveal syndrome and recovery** gives the result for the selected **Data wire**. [Local experiment](http://127.0.0.1:2727/) · [Notebook source](../notebooks/10_shor_recovery.py)
+We now allow one error after encoding. All gates, helpers, and measurements are ideal. With **Minus** as input, **I** is the clean case. What readings would change for $X$, $Z$, or $Y$ on wire 5? **Reveal syndrome and recovery** gives the result for the selected **Data wire**. [Run the experiment](https://shahpoll.github.io/QEC/experiments/10_shor_recovery.html) · [Notebook source](../notebooks/10_shor_recovery.py)
 
 | Error | Block 1 | Block 2 | Block 3 | Sign comparisons | Recovery in gate order |
 | --- | --- | --- | --- | --- | --- |

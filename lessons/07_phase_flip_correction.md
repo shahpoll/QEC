@@ -12,7 +12,7 @@ $$
 
 Each sign **inside** a ket names one wire's basis state, from wire 1 on the left to wire 3 on the right. The amplitudes $\alpha$ and $\beta$ **outside** the kets belong to the two whole strings. With a clean transmission the neighbors agree in both strings. A helper that reports agreement as 0 will therefore read 0 for either neighboring pair, whatever the message. [Spencer et al., §3.2, Eq. (3.23), p. 22](https://arxiv.org/pdf/2605.29137v1#page=22)
 
-## Why does a phase flip give two disagreements?
+## Why does a phase flip on the middle wire give two disagreements?
 
 The phase-flip gate $Z$ exchanges the two basis states, $Z|+\rangle=|-\rangle$ and $Z|-\rangle=|+\rangle$. On wire 2 it takes $|+++\rangle$ to $|+-+\rangle$ and $|---\rangle$ to $|-+-\rangle$. In either string, which neighbor still agrees with the middle wire? [Lesson 2, the action of a phase flip](02_relative_phase.md)
 
@@ -35,7 +35,7 @@ If at most one phase flip occurred, 11 identifies wire 2. Applying $Z_2$ returns
 
 ## What can two agreements miss?
 
-With **Plus** as the input, **Reveal syndrome and recovery** shows how each single $Z$ compares with **No error**. Leave the input at **Plus** and change the error to **X on 1**. This time $X$ leaves the first wire's plus state alone and multiplies its minus state by $-1$. Here is what changes in the encoded message. [Run Lesson 7 on localhost](http://127.0.0.1:2724) · [Notebook source](../notebooks/07_phase_flip_correction.py)
+With **Plus** as the input, **Reveal syndrome and recovery** shows how each single $Z$ compares with **No error**. Leave the input at **Plus** and change the error to **X on 1**. This time $X$ leaves the first wire's plus state alone and multiplies its minus state by $-1$. Here is what changes in the encoded message. [Run the experiment](https://shahpoll.github.io/QEC/experiments/07_phase_flip_correction.html) · [Notebook source](../notebooks/07_phase_flip_correction.py)
 
 $$
 \frac{|+++\rangle+|---\rangle}{\sqrt2}
