@@ -42,7 +42,7 @@ What can a receiver infer from the readings alone? In the first investigation, a
 
 The [nine-wire simulator](notebooks/shor_code.py) calculates ideal projective measurements directly on the data state. The last two investigations follow classical recording errors and lattice error patterns. These examples explore known codes under stated assumptions. They give no hardware performance estimates.
 
-OpenAI Codex assisted with writing, programming and verification. The [automated checks](#check-the-physics-and-reproduce-the-results) let you compare the simulations with predictions derived in the readings.
+The [automated checks](#check-the-physics-and-reproduce-the-results) let you compare the simulations with predictions derived in the readings.
 
 ## Questions and corrections
 
