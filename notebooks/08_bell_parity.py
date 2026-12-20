@@ -168,7 +168,7 @@ def _(mo):
     what happens to the 00 and 11 terms? Why do these errors on different
     wires give the same Bell state? Two agreements, on the other hand,
     identify one fixed Bell state. How much room does that leave for an
-    unknown message? [Devitt et al., §VII, Eqs. (46)–(47), p. 13](https://arxiv.org/pdf/0905.2794v4#page=13)
+    unknown message? [Devitt et al., §VII, Eqs. (46) to (47), p. 13](https://arxiv.org/pdf/0905.2794v4#page=13)
     """)
     return
 

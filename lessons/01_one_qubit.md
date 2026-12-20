@@ -36,7 +36,7 @@ p_zero, p_one = abs(a)**2, abs(b)**2
 
 Python evaluates both expressions on the right using the old values of $a$ and $b$, then assigns the two results. The last line takes each amplitude's magnitude and squares it. These are the probabilities predicted by the model. Python represents $\sqrt{2}$ approximately, so a computed probability can differ from the exact fraction by a tiny rounding error.
 
-There is a small discrepancy in version 1 of Roffe’s guide. Its Hadamard matrix in Eq. (C2) omits $1/\sqrt{2}$. Using that printed matrix on $(1,0)$ gives $(1,1)$, whose squared magnitudes sum to 2. The factor in the next equation, (C3), makes the probabilities sum to 1 and gives the gate used here. [Roffe, Appendix C.1, pp. 27–28](https://arxiv.org/pdf/1907.11157v1#page=27)
+There is a small discrepancy in version 1 of Roffe’s guide. Its Hadamard matrix in Eq. (C2) omits $1/\sqrt{2}$. Using that printed matrix on $(1,0)$ gives $(1,1)$, whose squared magnitudes sum to 2. The factor in the next equation, (C3), makes the probabilities sum to 1 and gives the gate used here. [Roffe, Appendix C.1, pp. 27 to 28](https://arxiv.org/pdf/1907.11157v1#page=27)
 
 ## What would change if we measured halfway?
 

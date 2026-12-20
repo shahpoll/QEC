@@ -22,7 +22,7 @@ G_+=\frac{|000\rangle+|111\rangle}{\sqrt{2}},
 \qquad G_-=\frac{|000\rangle-|111\rangle}{\sqrt{2}}.
 $$
 
-Encoding each leader with the three-wire bit-flip code is the **inner encoding**. Putting one code inside another this way is called *concatenation*. [Spencer et al., §3.3, Fig. 4 and Eqs. (3.24)–(3.25), pp. 22–23](https://arxiv.org/pdf/2605.29137v1#page=22)
+Encoding each leader with the three-wire bit-flip code is the **inner encoding**. Putting one code inside another this way is called *concatenation*. [Spencer et al., §3.3, Fig. 4 and Eqs. (3.24) to (3.25), pp. 22 to 23](https://arxiv.org/pdf/2605.29137v1#page=22)
 
 ## Where are the two message amplitudes?
 
@@ -37,7 +37,7 @@ $$
 |\psi_L\rangle=\alpha\,G_+G_+G_+ + \beta\,G_-G_-G_- .
 $$
 
-Each amplitude belongs to a whole nine-wire term. Imagine that a plus input had instead made three independent copies of $(G_++G_-)/\sqrt{2}$. Their product would contain mixed terms such as $G_+G_+G_-$. Our circuit gives only the two combinations in the table. [Roffe, §4.6, Eqs. (41)–(43), p. 15](https://arxiv.org/pdf/1907.11157v1#page=15)
+Each amplitude belongs to a whole nine-wire term. Imagine that a plus input had instead made three independent copies of $(G_++G_-)/\sqrt{2}$. Their product would contain mixed terms such as $G_+G_+G_-$. Our circuit gives only the two combinations in the table. [Roffe, §4.6, Eqs. (41) to (43), p. 15](https://arxiv.org/pdf/1907.11157v1#page=15)
 
 What amplitude should the word 000 000 000 have? For either the zero or one input it is $1/\sqrt{8}$, and there are eight nonzero words in the 0/1 basis. For a plus input the two contributions add to $(1/\sqrt{8}+1/\sqrt{8})/\sqrt{2}=1/2$. For minus they cancel. **Reveal encoded amplitudes** shows the calculation for the selected input. [Run the experiment](https://shahpoll.github.io/QEC/experiments/09_shor_encoding.html) · [Notebook source](../notebooks/09_shor_encoding.py)
 

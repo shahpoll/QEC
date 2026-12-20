@@ -166,7 +166,7 @@ def _(mo):
     basis. These are measurements of $X_1X_2$ and $X_2X_3$. The receiver
     chooses a recovery from their readings alone. The selected error takes
     place after encoding. All gates and readouts are ideal.
-    [Roffe, §4.6, Eqs. (39)–(40), p. 15](https://arxiv.org/pdf/1907.11157v1#page=15)
+    [Roffe, §4.6, Eqs. (39) to (40), p. 15](https://arxiv.org/pdf/1907.11157v1#page=15)
 
     **What can two agreements miss?** With a plus input, **No error** and
     **X on 1** both give 00. Compare their amplitudes and the final

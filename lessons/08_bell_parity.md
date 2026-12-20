@@ -9,7 +9,7 @@ From $|00\rangle$, a Hadamard on wire 1 followed by a CNOT from wire 1 to wire 2
 1. **Check $ZZ$.** Start a helper in 0. Apply one CNOT from each data wire into that helper and measure the helper in 0/1. The two 0s in 00 leave it alone. The two 1s in 11 toggle it twice. Either term therefore gives helper **0**. Measuring the helper preserves the superposition of 00 and 11.
 2. **Check $XX$.** Apply an $H$ to each data wire, repeat the same parity measurement using a fresh helper, then undo those two Hadamards. Equivalently, write the clean pair in the sign basis as $(|++\rangle+|--\rangle)/\sqrt2$. Both sign words agree, so this helper also reads **0**. You can verify that expansion by writing each single-wire sign state in the 0/1 basis and canceling terms.
 
-Together the two helper readings form the **syndrome**. We always write them in the order **($ZZ$, $XX$)**. The clean pair gives **00**. For either check, the operator value $+1$ corresponds to helper 0 and $-1$ to helper 1. An operator that leaves the state unchanged is called a **stabilizer** of that state. Both $ZZ$ and $XX$ stabilize $|\Phi^+\rangle$. [Devitt et al., §VII, Eq. (36), p. 12 and Eqs. (46)–(47), p. 13](https://arxiv.org/pdf/0905.2794v4#page=13)
+Together the two helper readings form the **syndrome**. We always write them in the order **($ZZ$, $XX$)**. The clean pair gives **00**. For either check, the operator value $+1$ corresponds to helper 0 and $-1$ to helper 1. An operator that leaves the state unchanged is called a **stabilizer** of that state. Both $ZZ$ and $XX$ stabilize $|\Phi^+\rangle$. [Devitt et al., §VII, Eq. (36), p. 12 and Eqs. (46) to (47), p. 13](https://arxiv.org/pdf/0905.2794v4#page=13)
 
 ## Which check sees a change of sign?
 
@@ -25,7 +25,7 @@ The $ZZ$ helper still reads 0. We can work out the other reading by hand. $XX$ e
 | $Y_1$ | $\Psi^-=(\lvert01\rangle-\lvert10\rangle)/\sqrt2$ | 1 | 1 | 11 |
 | $X_2$ | $\Psi^+$ | 1 | 0 | 10 |
 
-The $Y$ row combines a swap with a sign change. We use $Y|0\rangle=i|1\rangle$ and $Y|1\rangle=-i|0\rangle$, where $i^2=-1$. On wire 1 this gives $i(|10\rangle-|01\rangle)/\sqrt2=-i|\Psi^-\rangle$. The digits disagree in both 0/1 strings. Applying $XX$ swaps the two strings and reverses the overall sign, so the plus/minus parity is also odd. The common factor $-i$ has magnitude one and leaves all outcome probabilities unchanged. [Devitt et al., §II.A, Eq. (3), p. 3](https://arxiv.org/pdf/0905.2794v4#page=3) · [Bell-state eigenvalues, §VII, Eqs. (46)–(47), p. 13](https://arxiv.org/pdf/0905.2794v4#page=13)
+The $Y$ row combines a swap with a sign change. We use $Y|0\rangle=i|1\rangle$ and $Y|1\rangle=-i|0\rangle$, where $i^2=-1$. On wire 1 this gives $i(|10\rangle-|01\rangle)/\sqrt2=-i|\Psi^-\rangle$. The digits disagree in both 0/1 strings. Applying $XX$ swaps the two strings and reverses the overall sign, so the plus/minus parity is also odd. The common factor $-i$ has magnitude one and leaves all outcome probabilities unchanged. [Devitt et al., §II.A, Eq. (3), p. 3](https://arxiv.org/pdf/0905.2794v4#page=3) · [Bell-state eigenvalues, §VII, Eqs. (46) to (47), p. 13](https://arxiv.org/pdf/0905.2794v4#page=13)
 
 ### Comparing conventions
 

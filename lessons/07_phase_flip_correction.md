@@ -22,7 +22,7 @@ We can use the familiar 0/1 parity circuit to read the two comparisons. A Hadama
 2. Wires 2 and 3 each control one CNOT onto helper B. It ends in 1 when these digits disagree.
 3. Read A and B in the 0/1 basis, writing A first. Undo the three basis-changing Hadamards on the data. For the middle-wire error the helpers read **11** with certainty. Both data terms produced this reading, so their relative amplitudes survive.
 
-In the original sign basis these are the checks $X_1X_2$ and $X_2X_3$. To see why, use $X|+\rangle=|+\rangle$ and $X|-\rangle=-|-\rangle$. Applying $X$ on both members of a pair multiplies their two signs. The product is $+1$ for agreement and $-1$ for disagreement. The helper reports these as 0 and 1. Together the two readings, in the order (A, B), form the *syndrome*. [Roffe, §4.6, Eqs. (39)–(40), p. 15](https://arxiv.org/pdf/1907.11157v1#page=15)
+In the original sign basis these are the checks $X_1X_2$ and $X_2X_3$. To see why, use $X|+\rangle=|+\rangle$ and $X|-\rangle=-|-\rangle$. Applying $X$ on both members of a pair multiplies their two signs. The product is $+1$ for agreement and $-1$ for disagreement. The helper reports these as 0 and 1. Together the two readings, in the order (A, B), form the *syndrome*. [Roffe, §4.6, Eqs. (39) to (40), p. 15](https://arxiv.org/pdf/1907.11157v1#page=15)
 
 | Selected error | Sign words carrying α and β, respectively | Syndrome (A, B) | Recovery from the readings |
 | --- | --- | --- | --- |

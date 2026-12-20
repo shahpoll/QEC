@@ -17,7 +17,7 @@ def _(mo):
     mo.md(r"""
     # Investigation 3 · Can the same records hide different noise?
 
-    Encode plus on nine wires. Disturb only wires 1–3 after encoding.
+    Encode plus on nine wires. Disturb only wires 1, 2 and 3 after encoding.
     In one experiment rotate each by the same fixed angle about $X$.
     In the other flip each independently with probability
     $p=\sin^2(\theta/2)$. Use the eight ideal checks and the same recovery
@@ -70,7 +70,7 @@ def _(mo):
     mo.md(r"""
     All probabilities include every possible syndrome, with each recovered
     branch weighted by its probability. The rotation sign stays fixed across trials.
-    [Huang, Doherty and Flammia, §III, Eqs. (15)–(21)](https://arxiv.org/pdf/1805.08227v2#page=6)
+    [Huang, Doherty and Flammia, §III, Eqs. (15) to (21)](https://arxiv.org/pdf/1805.08227v2#page=6)
     """)
     return
 

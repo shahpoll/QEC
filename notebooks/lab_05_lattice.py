@@ -43,11 +43,17 @@ def _(lattice, mo):
 def _(lattice, mo):
     def diagram(edges, vertices, title, color):
         # Draw seam edges in two pieces. The far ends of each row or column meet.
+        summary = f"{title}. Edges " + (", ".join(edges) or "none") + "."
+        if vertices:
+            summary += " Negative checks at " + ", ".join(map(str, vertices)) + "."
+        heading = title.replace(" Z", ' <tspan font-style="italic">Z</tspan>')
         parts = [
             '<svg viewBox="0 0 258 271" width="100%" role="img" '
-            f'aria-label="{title}" xmlns="http://www.w3.org/2000/svg">',
-            '<rect width="258" height="271" rx="10" fill="#f1f6f8"/>',
-            f'<text x="129" y="24" fill="#193648" text-anchor="middle" font-weight="600">{title}</text>',
+            f'aria-label="{summary}" xmlns="http://www.w3.org/2000/svg" '
+            'font-family="STIX Two Text, Times New Roman, serif" text-anchor="middle">',
+            f'<title>{summary}</title>',
+            '<rect width="258" height="271" fill="white"/>',
+            f'<text x="129" y="24" fill="#192a38" font-size="20">{heading}</text>',
         ]
         for edge in lattice.EDGES:
             (x, y), _end = lattice.endpoints(edge)
@@ -56,16 +62,22 @@ def _(lattice, mo):
                 d = f"M{left} {top}h70" if x < 2 else f"M{left} {top}h37 M59 {top}h-37"
             else:
                 d = f"M{left} {top}v70" if y < 2 else f"M{left} {top}v37 M{left} 75v-37"
-            ink, width = (color, 6) if edge in edges else ("#a4b9c5", 1.5)
+            ink, width = (color, 6) if edge in edges else ("#94a6b2", 1.5)
             parts.append(f'<path d="{d}" stroke="{ink}" stroke-width="{width}" stroke-linecap="round"/>')
         for x, y in lattice.VERTICES:
             cx, cy = 59 + 70 * x, 75 + 70 * y
-            ink = "#942837" if (x, y) in vertices else "#18364c"
-            rad = 18 if (x, y) in vertices else 15
-            parts += [
-                f'<circle cx="{cx}" cy="{cy}" r="{rad}" fill="{ink}"/>',
-                f'<text x="{cx}" y="{cy+4}" text-anchor="middle" font-size="12" fill="white">{x},{y}</text>',
-            ]
+            if (x, y) in vertices:
+                shape = (f'<polygon points="{cx},{cy-24} {cx+24},{cy} {cx},{cy+24} {cx-24},{cy}" '
+                         'fill="#b64725" stroke="white" stroke-width="2"/>')
+                text = "white"
+            else:
+                shape = (f'<circle cx="{cx}" cy="{cy}" r="15" fill="white" '
+                         'stroke="#192a38" stroke-width="1.6"/>')
+                text = "#192a38"
+            parts.extend([
+                shape,
+                f'<text x="{cx}" y="{cy + 5}" font-size="16" fill="{text}">{x},{y}</text>',
+            ])
         parts.append("</svg>")
         return mo.Html('<div style="flex:1 1 185px;max-width:300px">' + "".join(parts) + "</div>")
 
@@ -77,11 +89,11 @@ def _(diagram, lattice, mo, path, reveal):
     errors = lattice.EXAMPLES[path.value]
     result = lattice.analyze(errors)
     _defects = result["syndrome"] if reveal.value else ()
-    _views = [diagram(errors, _defects, "Applied Z", "#bb5124")]
+    _views = [diagram(errors, _defects, "Applied Z", "#b64725")]
     if reveal.value:
         _views.extend([
-            diagram(result["correction"], _defects, "Repair", "#00756c"),
-            diagram(result["residual"], (), "Edges left", "#6452a3"),
+            diagram(result["correction"], _defects, "Repair", "#175b91"),
+            diagram(result["residual"], (), "Edges left", "#192a38"),
         ])
         _outcome = ("A nontrivial logical Z remains." if result["logical"] else
                     "The remaining operation preserves every encoded state.")
@@ -95,7 +107,8 @@ def _(diagram, lattice, mo, path, reveal):
     else:
         _text = mo.md("Which vertices will report a negative sign?")
     mo.vstack([
-        mo.md("Each circle shows x,y. Opposite edge stubs join across the boundary. Red circles mark revealed negative checks."),
+        mo.md("Each vertex shows its coordinates $(x,y)$. Opposite edge stubs join across "
+              "the boundary. Diamonds mark negative checks after you reveal the readings."),
         mo.hstack(_views, wrap=True, justify="start"),
         _text,
     ])
@@ -107,7 +120,7 @@ def _(mo):
     mo.md(r"""
     Winding parities count crossings of the two seams modulo two after
     repair. Every square has zero winding. Can a closed row do the same?
-    [Kitaev, §1, Eqs. (1)–(2)](https://arxiv.org/pdf/quant-ph/9707021v1#page=2)
+    [Kitaev, §1, Eqs. (1) and (2)](https://arxiv.org/pdf/quant-ph/9707021v1#page=2)
     """)
     return
 

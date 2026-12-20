@@ -8,7 +8,7 @@ In [Lesson 10](../../lessons/10_shor_recovery.md) we allowed one faulty wire. Th
 
 ## Make a prediction first
 
-Draw boxes around wires 1–3, 4–6 and 7–9. Each box is a block. In each block compare the left and middle digits, then the middle and right. Zero means agreement. Write these six results first, then the two sign comparisons from Lesson 10. An $X$ error commutes with the products of $X$ used for those last two checks, so their readings stay zero.
+Draw boxes around wires 1 to 3, 4 to 6 and 7 to 9. Each box is a block. In each block compare the left and middle digits, then the middle and right. Zero means agreement. Write these six results first, then the two sign comparisons from Lesson 10. An $X$ error commutes with the products of $X$ used for those last two checks, so their readings stay zero.
 
 Our rule repairs each block separately. For `10` flip the left wire, for `11` the middle, for `01` the right and for `00` leave it alone. This specifies the rule even when two different blocks report trouble. A decoder that refuses multiple warnings would be a different experiment.
 
@@ -34,7 +34,7 @@ $$
 \longrightarrow \alpha|0_L\rangle-\beta|1_L\rangle .
 $$
 
-This is **logical $Z$**. In [Lesson 6](../../lessons/06_quantum_bit_flip_correction.md), the same three flips acted as logical $X$ on a different encoding. The codewords determine the name of the logical operation. [Roffe, §3.2, Eq. (26), p. 9](https://arxiv.org/pdf/1907.11157v1#page=9) and [§4.6, Eqs. (43)–(44) and Table 4, pp. 15–16](https://arxiv.org/pdf/1907.11157v1#page=15) give the two encodings and checks. The two-flip calculation here extends the single-error table.
+This is **logical $Z$**. In [Lesson 6](../../lessons/06_quantum_bit_flip_correction.md), the same three flips acted as logical $X$ on a different encoding. The codewords determine the name of the logical operation. [Roffe, §3.2, Eq. (26), p. 9](https://arxiv.org/pdf/1907.11157v1#page=9) and [§4.6, Eqs. (43) to (44) and Table 4, pp. 15 to 16](https://arxiv.org/pdf/1907.11157v1#page=15) give the two encodings and checks. The two-flip calculation here extends the single-error table.
 
 ## Can one input hide the failure?
 
@@ -42,11 +42,15 @@ For the plus input the phase change turns plus into minus, and the final detecto
 
 How many placements should give each result? There are $9\times8/2=36$ unordered pairs. Each block contains three pairs. That gives nine pairs in a common block and 27 spanning different blocks.
 
-![Outcomes of all 36 wire pairs. Nine in the same block reverse the logical sign.](figure.svg)
+![Nine of the 36 distinct pairs cause a logical Z. The other 27 act as the identity.](figure.svg)
+
+*Logical operation after recovery for bit flips on wires $i$ and $j$. Each pair appears once, with $i<j$. Solid lines separate the three blocks. The symbol $I$ denotes the logical identity and $Z$ a logical phase flip.*
 
 The [full nine-wire calculation](results.csv) gave the predicted counts. For all 36 pairs, the repeated syndrome was zero and the zero input had fidelity one within $10^{-12}$. For the plus input, nine pairs had fidelity zero and 27 had fidelity one to the same tolerance. The prefix `s` in the CSV protects leading zeros in the syndrome strings. The comparison uses exact model probabilities up to numerical rounding.
 
-These counts give a one-quarter failure probability **conditional on exactly two uniformly chosen distinct X errors**. A different distribution of placements changes that number. We have yet to give the errors a probability of occurring.
+These counts give a one-quarter failure probability **conditional on exactly two uniformly chosen distinct X errors**. A different distribution of placements changes that number.
+
+The receiver still uses the rule for one flip per block. If told that exactly two wires flipped, the receiver could use a different rule. All 36 pairs have distinct initial syndromes among themselves. The ambiguity arises because, for example, flips on wires 1 and 2 give the same record as a single flip on wire 3.
 
 ## Reproduce and discuss
 

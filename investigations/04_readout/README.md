@@ -77,6 +77,10 @@ In [readout.py](../../notebooks/readout.py), `predict` evaluates the formulas. I
 
 The methods agreed within $10^{-12}$ across all 56 rows of the [saved table](results.csv). The `wire` column uses 0 for clean data. Each row assumes a particular starting error. We have assigned no probabilities to those starting choices.
 
+![For a middle-wire flip, one and three rounds give different probabilities of missing 000 and decoding the wrong majority.](figure.svg)
+
+*One initial bit flip on wire 2. Panel (a) counts any residual error. Panel (b) counts only a wrong majority. Lines use the vote calculation. Symbols show selected exhaustive sums over the four or 64 possible records. At $q=1$ the codeword is always wrong but the majority is always right.*
+
 **A limit of this model.** With independent records and $0<q<1/2$, three rounds reduce the chance of a bad vote. For $1/2<q<1$ the same vote increases the chance of a wrong answer from that helper. At $q=1/2$ each vote is a fair coin even after three rounds. At $q=1$ both votes are always reversed. For $X_2$ that means the receiver always leaves 010 alone. The final majority is always right and the original codeword is never restored. In fact, skipping recovery entirely would give the right majority for every allowed starting word here. The reason to repair is to restore protection before another error can arrive. This calculation tests a known zero with ideal gates and static data. It cannot establish preservation of an arbitrary superposition or fault tolerance with noisy gates.
 
 ## Repeat the calculation

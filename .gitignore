@@ -16,6 +16,9 @@
 !/scripts/
 /scripts/*
 !/scripts/build_site.py
+!/scripts/guide.py
+!/scripts/readings.css
+!/scripts/figures.py
 !/.github/
 /.github/*
 !/.github/workflows/

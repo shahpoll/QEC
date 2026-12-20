@@ -3,12 +3,15 @@
 import argparse
 import asyncio
 import os
-import posixpath
 import re
 import shutil
 from dataclasses import dataclass
 from html import escape
 from pathlib import Path
+from tempfile import TemporaryDirectory
+from xml.etree import ElementTree as ET
+
+from guide import article, index, relative, shell, torus
 from urllib.parse import quote, urlsplit
 
 import markdown
@@ -31,7 +34,7 @@ from marimo._utils.marimo_path import MarimoPath
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC_SITE = "https://shahpoll.github.io/QEC/"
 FIRST_PORT = 2717
-# These follow lessons 0–11 on ports 2729–2733, in the order shown.
+# These follow lessons 0 to 11 on ports 2729 to 2733, in the order shown.
 # Include indirect imports, such as shor_code in the bit_flips module.
 INVESTIGATIONS = {
     "01_pairs": ("shor_code", "bit_flips"),
@@ -49,26 +52,6 @@ MATH_OR_CODE = re.compile(
     r"|\$(?P<inline>[^\n$]+?)\$",
     re.MULTILINE | re.DOTALL,
 )
-
-STYLE = """
-:root { color-scheme: light dark; font: 1.05rem/1.65 system-ui, sans-serif; }
-body { margin: 0 auto; max-width: 50rem; padding: 1.25rem clamp(1rem, 4vw, 3rem) 4rem; }
-nav { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; }
-h1, h2, h3 { line-height: 1.25; margin-top: 1.5em; }
-a { color: LinkText; text-underline-offset: .15em; }
-section li > a:only-child { display: block; padding-block: .22rem; }
-main, nav, footer { overflow-wrap: anywhere; }
-pre { padding: .8rem; border: 1px solid GrayText; overflow-x: auto; }
-table { display: block; overflow-x: auto; border-collapse: collapse; }
-th, td { padding: .35rem .65rem; border: 1px solid GrayText; text-align: left; }
-img { max-width: 100%; height: auto; }
-footer { margin-top: 2rem; font-size: .9rem; }
-/* Keep the accessible MathML at the start of its equation, even on small screens. */
-mjx-container { position: relative; }
-mjx-container > mjx-assistive-mml { left: 0; top: 0; max-width: 1px; }
-mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; padding: .35rem 0; }
-"""
-
 
 @dataclass
 class Lesson:
@@ -97,15 +80,11 @@ class Lesson:
     def reading(self):
         if self.investigation:
             return f"investigations/{self.investigation}/index.html"
-        return f"lessons/{self.source.stem}.html" if self.number else "index.html"
+        return f"lessons/{self.source.stem}.html"
 
     @property
     def experiment(self):
         return f"experiments/{self.notebook.stem}.html" if self.number else "index.html"
-
-
-def relative(target, current):
-    return posixpath.relpath(target, start=posixpath.dirname(current) or ".")
 
 
 class SiteLinks(Treeprocessor):
@@ -122,6 +101,34 @@ class SiteLinks(Treeprocessor):
                     self.targets[path] = path.relative_to(ROOT).as_posix()
 
     def run(self, root):
+        # The site has its own chapter heading and pager. Keep notebook links
+        # from the Markdown footer if that is the only source link.
+        if len(root) and root[0].tag == "h1":
+            root.remove(root[0])
+        if len(root) and root[-1].tag == "p" and any(
+            a.get("href", "").endswith(("README.md#reading-together", "README.md#investigations"))
+            for a in root[-1].findall("a")
+        ):
+            footer = root[-1]
+            root.remove(footer)
+            for a in footer.findall("a"):
+                if a.get("href", "").endswith(".py"):
+                    a.tail = None
+                    ET.SubElement(root, "p").append(a)
+        # Turn each plate and its description into an accessible, zoomable figure.
+        for i, paragraph in enumerate(list(root)):
+            img = paragraph.find("img")
+            if img is None or img.get("src") != "figure.svg":
+                continue
+            if i + 1 >= len(root) or root[i+1].find("em") is None:
+                raise ValueError(f"Missing figure caption in {self.lesson.source}")
+            caption = root[i+1]
+            root.remove(caption)
+            caption.tag = "figcaption"
+            paragraph.tag = "figure"
+            paragraph.remove(img)
+            ET.SubElement(paragraph, "a", {"href": "figure.svg"}).append(img)
+            paragraph.append(caption)
         for element in root.iter():
             if element.tag not in ("a", "img"):
                 continue
@@ -191,47 +198,10 @@ def render_markdown(lesson, lessons, github):
     return re.sub(r"QECMATH(\d+)END", lambda tag: equations[int(tag[1])], body)
 
 
-def link(label, target, current):
-    return f'<a href="{escape(relative(target, current), quote=True)}">{escape(label)}</a>'
-
-
-def write_reading(lesson, lessons, github, output):
+def write_reading(lesson, lessons, github, output, repo):
+    rendered = render_markdown(lesson, lessons, github)
+    page = article(lesson, lessons, rendered, repo)
     current = lesson.reading
-    repository = escape(github.split("/blob/")[0] if github else "https://github.com/shahpoll/QEC")
-    navigation = []
-    if lesson.number:
-        previous = lessons[lesson.number - 1]
-        navigation.extend([
-            link("Guide home", "index.html", current),
-            link("Open experiment", lesson.experiment, current),
-            link(f"Previous {previous.kind}", previous.reading, current),
-        ])
-    if lesson.number + 1 in lessons:
-        following = lessons[lesson.number + 1]
-        navigation.append(link(f"Next {following.kind}", following.reading, current))
-    body = render_markdown(lesson, lessons, github)
-    if lesson.number == 0:
-        for kind, anchor, heading in (
-            ("lesson", "reading-together", "Lesson index"),
-            ("investigation", "investigations", "Investigations"),
-        ):
-            items = "".join(
-                f"<li>{link(item.title, item.reading, current)}</li>"
-                for item in lessons.values() if item.number and item.kind == kind
-            )
-            body += f'<section id="{anchor}"><h2>{heading}</h2><ul>{items}</ul></section>'
-    page = f"""<!doctype html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{escape(lesson.title)} | Quantum Error Correction</title>
-<link rel="icon" href="{relative('experiments/favicon.ico', current)}">
-<link rel="stylesheet" href="{relative('readings.css', current)}">
-<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
-</head><body><nav aria-label="Guide navigation">{' '.join(navigation)}</nav>
-<main>{body}</main>
-<footer><a href="{repository}">Source and setup</a> · <a href="{repository}/issues">Share feedback on GitHub</a></footer>
-</body></html>
-"""
     folder = (output / current).parent
     folder.mkdir(parents=True, exist_ok=True)
     if lesson.investigation:
@@ -308,11 +278,49 @@ def main():
                         help="Render the guide's Python sources locally for unpublished work")
     args = parser.parse_args()
     output = args.output.resolve()
+    if args.output.is_symlink() or (output.exists() and not output.is_dir()):
+        parser.error("Choose a dedicated output directory.")
     if output == ROOT or output in ROOT.parents or any(
         output.is_relative_to(ROOT / folder)
         for folder in ("lessons", "investigations", "notebooks", "scripts", "tests", ".git")
     ):
         parser.error("Choose a separate site output directory.")
+    if output.exists() and any(output.iterdir()):
+        manifest = output / ".qec-generated"
+        if not manifest.is_file():
+            parser.error("This folder predates managed builds or contains other files. "
+                         "Choose an empty folder with --output.")
+        expected = set(manifest.read_text(encoding="utf-8").splitlines())
+        extra = generated_paths(output) - expected - {manifest.name}
+        if extra:
+            parser.error(f"Unrecognized file in output directory: {min(extra)}. "
+                         "Choose an empty folder with --output.")
+    lessons = chapters()
+    # Keep the old guide intact until the new export is complete. Building in
+    # an empty folder drops obsolete wheels and local-only source views.
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=output.parent, prefix=".guide-") as work:
+        staging = Path(work) / "new"
+        export(lessons, args, staging)
+        (staging / ".qec-generated").write_text(
+            "\n".join(sorted(generated_paths(staging))) + "\n", encoding="utf-8")
+        old = Path(work) / "previous"
+        if output.exists():
+            output.rename(old)
+        try:
+            staging.rename(output)
+        except OSError:
+            if old.exists():
+                old.rename(output)
+            raise
+    print(f"Built the index, {len(lessons)} readings and {len(lessons)-1} interactive notebooks in {output}")
+
+
+def generated_paths(root):
+    return {p.relative_to(root).as_posix() for p in root.rglob("*")}
+
+
+def chapters():
     lessons = {}
     for source in sorted((ROOT / "lessons").glob("[0-9][0-9]_*.md")):
         text = source.read_text(encoding="utf-8")
@@ -322,13 +330,18 @@ def main():
             raise ValueError(f"Duplicate lesson number {number} in {source.name}")
         lessons[number] = Lesson(source, text, title, number)
     if list(lessons) != list(range(12)):
-        raise ValueError("Expected lessons 00–11 before the investigations on ports 2729–2733.")
+        raise ValueError("Expected lessons 00 to 11 before the investigations on ports 2729 to 2733.")
     for slug in INVESTIGATIONS:
         source = ROOT / "investigations" / slug / "README.md"
         text = source.read_text(encoding="utf-8")
         title = text.splitlines()[0].removeprefix("# ")
         number = len(lessons)
         lessons[number] = Lesson(source, text, title, number, investigation=slug)
+    return lessons
+
+
+def export(lessons, args, output):
+    repo = escape(f"https://github.com/{args.repository}")
     github = f"https://github.com/{args.repository}/blob/{quote(args.ref, safe='')}/"
     output.mkdir(parents=True, exist_ok=True)
     if args.local_sources:
@@ -341,21 +354,18 @@ def main():
             label = escape(path.relative_to(ROOT).as_posix())
             target = output / "sources" / path.parent.name / (path.name + ".html")
             target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_text(
-                '<!doctype html><html lang="en"><meta charset="utf-8">'
-                '<meta name="viewport" content="width=device-width, initial-scale=1">'
-                f'<title>{label}</title><link rel="stylesheet" href="../../readings.css">'
-                f'<a href="../../index.html">Guide home</a><h1>{label}</h1>'
-                f'<pre><code>{escape(path.read_text(encoding="utf-8"))}</code></pre></html>',
-                encoding="utf-8",
-            )
+            source = escape(path.read_text(encoding="utf-8"))
+            body = f'<article class="source"><h1>{label}</h1><pre><code>{source}</code></pre></article>'
+            target.write_text(shell(label, target.relative_to(output).as_posix(), body, repo),
+                              encoding="utf-8")
         github = None
-    (output / "readings.css").write_text(STYLE.strip() + "\n", encoding="utf-8")
+    shutil.copyfile(ROOT / "scripts" / "readings.css", output / "readings.css")
     (output / ".nojekyll").touch()
+    (output / "torus.svg").write_text(torus(), encoding="utf-8")
+    (output / "index.html").write_text(index(lessons, repo), encoding="utf-8")
     for lesson in lessons.values():
-        write_reading(lesson, lessons, github, output)
+        write_reading(lesson, lessons, github, output, repo)
     asyncio.run(write_experiments(lessons, output))
-    print(f"Built {len(lessons)} readings and {len(lessons) - 1} interactive notebooks in {output}")
 
 
 if __name__ == "__main__":

@@ -18,7 +18,7 @@ Draw nine vertices with coordinates $(x,y)$ from 0 to 2. Wrap each row and colum
 (0,1)──h01──(1,1)
 ~~~
 
-The repeated $(0,0)$ is the same vertex. The sketch shows one full row and one square. A **star check** measures the product of $X$ on the four edges meeting at one vertex. A **plaquette check** measures the product of $Z$ around one square. Each is one joint measurement. These checks commute because a star and a square share zero or two edges. Every encoded state has eigenvalue $+1$ for each check. [Kitaev, §1, Eqs. (1)–(2) and Figs. 1–2](https://arxiv.org/pdf/quant-ph/9707021v1#page=2)
+The repeated $(0,0)$ is the same vertex. The sketch shows one full row and one square. A **star check** measures the product of $X$ on the four edges meeting at one vertex. A **plaquette check** measures the product of $Z$ around one square. Each is one joint measurement. These checks commute because a star and a square share zero or two edges. Every encoded state has eigenvalue $+1$ for each check. [Kitaev, §1, Eqs. (1) to (2) and Figs. 1 to 2](https://arxiv.org/pdf/quant-ph/9707021v1#page=2)
 
 On the same qubit $XZ=-ZX$, so a $Z$ error reverses the star signs at both ends of its edge. Two reversals at an interior vertex cancel. The **syndrome** lists the vertices with sign $-1$. The plaquettes stay positive throughout this experiment.
 
@@ -32,9 +32,13 @@ Follow each path from $(0,0)$ to $(1,0)$ by hand. Which vertices have an odd num
 | `v00 h01 v10` | Same | `h00` | One square |
 | `h20 h10` | Same | `h00` | One full row |
 
-The last path traverses two horizontal edges backwards. Direction makes no difference to $Z$. All three repairs leave every star positive. A square is a **contractible loop**. Its operator is a plaquette check, so it preserves every encoded state. The full row wraps around the torus once. Its operator acts as logical $Z$ on the first encoded qubit in our convention. It changes a logical plus to minus, although a logical zero would hide the error. [Dennis, Kitaev, Landahl and Preskill, §III.A, Figs. 2–4](https://arxiv.org/pdf/quant-ph/0110143v1#page=5)
+The last path traverses two horizontal edges backwards. Direction makes no difference to $Z$. All three repairs leave every star positive. A square is a **contractible loop**. Its operator is a plaquette check, so it preserves every encoded state. The full row wraps around the torus once. Its operator acts as logical $Z$ on the first encoded qubit in our convention. It changes a logical plus to minus, although a logical zero would hide the error. [Dennis, Kitaev, Landahl and Preskill, §III.A, Figs. 2 to 4](https://arxiv.org/pdf/quant-ph/0110143v1#page=5)
 
 To classify a closed residual, count horizontal edges crossing from $x=2$ to $0$, then vertical edges crossing from $y=2$ to $0$. Keep each count modulo two. These **winding parities** give $(1,0)$ for a full row and $(0,1)$ for a full column. A square crosses each seam zero or twice, so adding squares leaves both parities unchanged. Only $(0,0)$ preserves every encoded state. The simulation uses the original error to score the result **after** the receiver has chosen a repair.
+
+![Three paths have the same negative stars. After one common repair they leave nothing, a plaquette or a loop winding around the torus.](figure.svg)
+
+*The marked vertices in the top row have negative star readings. Opposite edge stubs meet across each periodic boundary. The receiver applies the same correction on `h00` in all three cases. Below, each pair gives the horizontal and vertical winding parities. Only (c) leaves a logical operation.*
 
 ## Which pairs should fail?
 

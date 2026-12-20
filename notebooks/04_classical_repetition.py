@@ -173,7 +173,7 @@ def _(mo):
     about the number of flips would make the vote conclusive? If each
     position flips independently with probability 0.1, how much more likely
     is one history than the other when both messages start equally likely?
-    [Roffe, §2, pp. 2–3](https://arxiv.org/pdf/1907.11157v1#page=2)
+    [Roffe, §2, pp. 2 to 3](https://arxiv.org/pdf/1907.11157v1#page=2)
     """)
     return
 

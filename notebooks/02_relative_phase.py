@@ -184,7 +184,7 @@ def _(mo):
     The percentages are predictions calculated from amplitudes. A finite
     set of fresh runs with 50% chances can give unequal counts.
     [Spencer et al., Example 2.3, p. 13](https://arxiv.org/pdf/2605.29137v1#page=13)
-    · [§2.3, Eqs. (2.28)–(2.29), p. 14](https://arxiv.org/pdf/2605.29137v1#page=14)
+    · [§2.3, Eqs. (2.28) to (2.29), p. 14](https://arxiv.org/pdf/2605.29137v1#page=14)
     """)
     return
 

@@ -25,7 +25,7 @@ The half-angle is 30°. The two amplitudes are $\sqrt{3}/2$ and $-i/2$. Because 
 | 60° | $3/4$ | $1/4$ |
 | 180° | 0 | 1 |
 
-One measurement produces eight whole bits. The angle changes how often each record occurs across preparations. Measuring the helpers separates these two components because their syndromes differ. Components that share a syndrome can remain in superposition after that measurement. This wire-5 calculation uses the expansion into Pauli operators from Roffe and the syndrome-measurement argument from Devitt, Munro and Nemoto. [Roffe, §2.2, Eqs. (6)–(8), p. 4](https://arxiv.org/pdf/1907.11157v1#page=4) · [Devitt et al., §IX.A, Eqs. (59)–(60) and footnote 7, p. 17](https://arxiv.org/pdf/0905.2794v4#page=17)
+One measurement produces eight whole bits. The angle changes how often each record occurs across preparations. Measuring the helpers separates these two components because their syndromes differ. Components that share a syndrome can remain in superposition after that measurement. This wire-5 calculation uses the expansion into Pauli operators from Roffe and the syndrome-measurement argument from Devitt, Munro and Nemoto. [Roffe, §2.2, Eqs. (6) to (8), p. 4](https://arxiv.org/pdf/1907.11157v1#page=4) · [Devitt et al., §IX.A, Eqs. (59) to (60) and footnote 7, p. 17](https://arxiv.org/pdf/0905.2794v4#page=17)
 
 ## What does each reading leave on the data?
 
@@ -36,9 +36,11 @@ At 60° there are two **branches**, the two possible data states conditional on 
 
 Did the relative minus sign survive? Undoing the encoding and applying a Hadamard to the decoded qubit should give $H|-\rangle=|1\rangle$. The final detector reads 1 on either recovered branch. A direct 0/1 measurement on a fresh decoded qubit would give 0 and 1 equally often for either plus or minus.
 
+What if the axis changes? A rotation about any axis on one wire can be written as a sum of $I$, $X$, $Y$ and $Z$ with complex coefficients. On a given wire of Shor’s code, these four terms give distinct records. The helpers select one term, and the [single-wire repair](10_shor_recovery.md) works on each possible branch.
+
 ## Why did 100 trials give 22 readings of the $Y_5$ record when we expected 25?
 
-At **Rotation angle (degrees)** = 60, **Reveal probabilities and recovery** compares our hand calculation to a calculation on the full nine-wire state. Only outcomes with nonzero probability have a row in the recovery table. [Run the experiment](https://shahpoll.github.io/QEC/experiments/11_coherent_rotation.html) · [Notebook source](../notebooks/11_coherent_rotation.py)
+The notebook starts at 0°. Set **Rotation angle (degrees)** to **60**. **Reveal probabilities and recovery** compares our hand calculation with the full nine-wire simulation. Only outcomes with nonzero probability have a row in the recovery table. Check the angle above the sample counts as you change the slider. [Run the experiment](https://shahpoll.github.io/QEC/experiments/11_coherent_rotation.html) · [Notebook source](../notebooks/11_coherent_rotation.py)
 
 Every trial uses the same 60° rotation. What varies is the measured syndrome. A probability of $1/4$ predicts an **average** of 25 wire-5 $Y$ readings in 100 trials. A **seed** is the starting number Python uses to generate a reproducible sequence of simulated readings. With **Number of trials** = 100 and **Sample seed** = 7, **Show sampled counts** gives 22 wire-5 $Y$ readings and 78 clean ones. A different seed draws another sample from the same probabilities. At either endpoint the same record occurs on every trial.
 

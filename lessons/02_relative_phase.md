@@ -4,7 +4,7 @@ We start with the circuit from [Lesson 1](01_one_qubit.md). A Hadamard gate ($H$
 
 ## Which readout can distinguish plus from minus?
 
-Let $s=1/\sqrt{2}$. The preparation gate makes the plus state $|+\rangle=s|0\rangle+s|1\rangle$, with amplitudes $(s,s)$ in 0/1 order. The **phase-flip gate** $Z$ takes any pair $(a,b)$ to $(a,-b)$. Acting on the plus state, it gives the minus state $|-\rangle=s|0\rangle-s|1\rangle$. The sign of the second amplitude relative to the first is an example of **relative phase**. [Spencer et al., §2.3, Eqs. (2.28)–(2.29), p. 14](https://arxiv.org/pdf/2605.29137v1#page=14)
+Let $s=1/\sqrt{2}$. The preparation gate makes the plus state $|+\rangle=s|0\rangle+s|1\rangle$, with amplitudes $(s,s)$ in 0/1 order. The **phase-flip gate** $Z$ takes any pair $(a,b)$ to $(a,-b)$. Acting on the plus state, it gives the minus state $|-\rangle=s|0\rangle-s|1\rangle$. The sign of the second amplitude relative to the first is an example of **relative phase**. [Spencer et al., §2.3, Eqs. (2.28) to (2.29), p. 14](https://arxiv.org/pdf/2605.29137v1#page=14)
 
 Each row starts with a fresh $|+\rangle$. The optional $Z$ comes first, then an optional second $H$, then one ideal 0/1 measurement. With all gates ideal, which settings make a particular outcome certain?
 
@@ -41,7 +41,7 @@ Both expressions on the right use the current pair before Python assigns the new
 
 Start again with $|+\rangle$. This time we measure **the same qubit** twice in the 0/1 basis, with no gate, noise, or fresh preparation in between. We use an ideal **projective measurement**, which leaves the qubit in the state just recorded, either $|0\rangle$ or $|1\rangle$. Could the record begin with 0 and end with 1?
 
-The first readout gives 0 or 1 with equal probability. If it gives 0, the second readout measures $|0\rangle$ and gives 0 with certainty. The same reasoning gives a second 1 after a first 1. These are **conditional probabilities**. Once we know the first result, the chance of a different second result is zero. [Spencer et al., §2.2, Example 2.3, Eqs. (2.22)–(2.25), p. 13](https://arxiv.org/pdf/2605.29137v1#page=13)
+The first readout gives 0 or 1 with equal probability. If it gives 0, the second readout measures $|0\rangle$ and gives 0 with certainty. The same reasoning gives a second 1 after a first 1. These are **conditional probabilities**. Once we know the first result, the chance of a different second result is zero. [Spencer et al., §2.2, Example 2.3, Eqs. (2.22) to (2.25), p. 13](https://arxiv.org/pdf/2605.29137v1#page=13)
 
 For the **joint probability** of a whole record, multiply the chance of its first result by the chance of its second result given the first. For example, $P(00)=(1/2)\times 1=1/2$. Written in time order, the four records have probabilities
 

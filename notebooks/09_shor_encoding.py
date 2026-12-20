@@ -125,7 +125,7 @@ def _(basis, encoded, mo, shor_code, show_decoded):
     mo.md(
         f"**Decoded wire 1 in the {basis.value} basis**\n\n"
         f"**P(0) = {_p0:.1%}** · **P(1) = {_p1:.1%}**\n\n"
-        f"The probability that wires 2–9 return to zero is **{_rest_zero:.1%}**. "
+        f"The probability that wires 2 to 9 return to zero is **{_rest_zero:.1%}**. "
         "Each readout assumes a fresh preparation."
     )
     return
@@ -140,8 +140,8 @@ def _(mo):
     encoder made three independent copies? Which combinations of block
     signs would appear in that product? The circuit here produces only
     the all-plus and all-minus block combinations.
-    [Roffe, §4.6, Eqs. (41)–(43), p. 15](https://arxiv.org/pdf/1907.11157v1#page=15)
-    · [Spencer et al., §3.3, Fig. 4 and Eqs. (3.24)–(3.25), pp. 22–23](https://arxiv.org/pdf/2605.29137v1#page=22)
+    [Roffe, §4.6, Eqs. (41) to (43), p. 15](https://arxiv.org/pdf/1907.11157v1#page=15)
+    · [Spencer et al., §3.3, Fig. 4 and Eqs. (3.24) to (3.25), pp. 22 to 23](https://arxiv.org/pdf/2605.29137v1#page=22)
     """)
     return
 

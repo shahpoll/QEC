@@ -11,7 +11,7 @@ from tempfile import TemporaryDirectory
 from urllib.parse import unquote, urlsplit
 from zipfile import ZipFile
 
-from build_site import PUBLIC_SITE, ROOT
+from build_site import ASSETS, PUBLIC_SITE, ROOT, chapters
 
 
 class Links(HTMLParser):
@@ -33,6 +33,12 @@ def check_link(site, page, href):
     url = urlsplit(href)
     if url.hostname in ("127.0.0.1", "localhost"):
         raise ValueError(f"Local server link in {page}: {href}")
+    if href.startswith(PUBLIC_SITE):
+        return check_link(site, site / "index.html", href.removeprefix(PUBLIC_SITE) or "index.html")
+    if url.hostname == "github.com" and "/QEC/blob/" in url.path:
+        path = unquote(url.path.split("/QEC/blob/", 1)[1].partition("/")[2])
+        if not path or not (ROOT / path).is_file():
+            raise ValueError(f"Missing source for {href}")
     if url.scheme or url.netloc:
         return
     target = (page.parent / unquote(url.path)).resolve() if url.path else page
@@ -74,23 +80,47 @@ def check_notebook(site, page):
                        cwd=folder, check=True, timeout=60)
 
 
+def check_document(source, site):
+    """Check relative Markdown targets and guide links as seen from GitHub."""
+    text = source.read_text(encoding="utf-8")
+    for href in re.findall(r'\]\(([^)]+)\)', text):
+        if href.startswith(PUBLIC_SITE):
+            check_link(site, site / "index.html", href)
+            continue
+        url = urlsplit(href)
+        if url.scheme or url.netloc:
+            continue
+        target = (source.parent / unquote(url.path)).resolve() if url.path else source
+        if not target.is_relative_to(ROOT) or not target.exists():
+            raise ValueError(f"Missing target in {source}: {href}")
+        if url.fragment and target.suffix == ".md":
+            headings = re.findall(r"^#+ +(.+)$", target.read_text(encoding="utf-8"), re.M)
+            slugs = {re.sub(r"[^\w -]", "", h.lower()).replace(" ", "-") for h in headings}
+            if unquote(url.fragment) not in slugs:
+                raise ValueError(f"Missing heading in {source}: {href}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--site", type=Path, default=ROOT / "_site")
     site = parser.parse_args().site.resolve()
     home = site / "index.html"
-    readings = [home, *site.glob("lessons/*.html"), *site.glob("investigations/*/index.html")]
-    experiments = sorted(site.glob("experiments/*.html"))
-    if len(readings) != 17 or len(experiments) != 16:
-        raise ValueError("Expected the opening, 11 lessons and 5 investigations.")
-    for page in readings:
+    items = list(chapters().values())
+    readings = [site / lesson.reading for lesson in items]
+    experiments = [site / lesson.experiment for lesson in items if lesson.number]
+    actual = set(site.glob("lessons/*.html")) | set(site.glob("investigations/*/index.html"))
+    if set(readings) != actual or set(experiments) != set(site.glob("experiments/*.html")):
+        raise ValueError("Reading or experiment paths do not match the current chapters.")
+    for page in [home, *readings, *site.glob("sources/*/*.html")]:
         for href in Links(page).urls:
             check_link(site, page, href)
-    # A reader on github.com must land on a real page under the project path.
-    for source in (ROOT / "README.md", ROOT / "STUDY_PLAN.md"):
-        for href in re.findall(r'\]\(([^)]+)\)', source.read_text(encoding="utf-8")):
-            if href.startswith(PUBLIC_SITE):
-                check_link(site, home, href.removeprefix(PUBLIC_SITE) or "index.html")
+    for source in [ROOT / "README.md", ROOT / "STUDY_PLAN.md", *(item.source for item in items)]:
+        check_document(source, site)
+    for item in items:
+        if item.investigation:
+            for name in ASSETS:
+                if (site / item.reading).with_name(name).read_bytes() != (item.source.parent / name).read_bytes():
+                    raise ValueError(f"Stale asset: {item.investigation}/{name}")
     for page in experiments:
         check_notebook(site, page)
     print(f"Verified links for {len(readings)} readings and ran {len(experiments)} exported notebooks.")

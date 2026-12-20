@@ -1,0 +1,160 @@
+:root {
+  --ink: #142b3b;
+  --quiet: #475d6d;
+  --accent: #12578a;
+  --rule: #d3dee4;
+  --faint: #f4f8fa;
+  --serif: "Iowan Old Style", "Palatino Linotype", Georgia, "Times New Roman", serif;
+  color: var(--ink);
+  background: #fff;
+  font: 16px/1.58 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box }
+body, h1, h2, h3, figure, ol, nav, .bar p { margin: 0 }
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: .19em }
+a:hover { color: #963c1c }
+a:focus-visible { outline: 3px solid #be580e; outline-offset: 4px }
+.skip { position:absolute; left:-100vw; z-index:2; background:white; padding:.5rem }
+.skip:focus { top:5px; left:6px }
+.wrap { margin-inline:auto; width:min(1120px,92%) }
+header { border-bottom:1px solid var(--rule) }
+.bar, .bar nav, .brand, .paths, .utility, .pager, footer, .contents li {
+  display:flex;
+  align-items:center;
+  gap:1.2rem;
+}
+.bar, .utility, .pager, .contents li { justify-content:space-between }
+.bar { padding-block:1.1rem }
+.brand { font: bold 1.33rem/1.22 var(--serif); color:var(--ink); letter-spacing:-.035em; gap:.72rem }
+.brand svg { width:2.1rem; flex:none; color:var(--accent) }
+.bar nav { gap:1.75rem; font-size:.94rem; font-weight:520 }
+.bar a, .paths a, .contents a, .utility a, .pager a, footer a { text-decoration:none }
+.bar nav a, footer a { color:var(--quiet) }
+.bar nav a:hover, .pager a:hover, footer a:hover { color:var(--accent); text-decoration:underline }
+.hero { border-bottom:1px solid var(--rule); background:linear-gradient(110deg,#fafcfd,#f1f6f8) }
+.cover, .contents { display:grid; column-gap:6%; grid-template-columns:1.08fr 1fr }
+.cover { align-items:center; padding:clamp(2.25rem,5.5vw,4.8rem) 0; column-gap:4% }
+h1, h2, h3 { font-family:var(--serif); font-weight:500; text-wrap:balance; line-height:1.13 }
+h1 { font-size:clamp(2.4rem,4.36vw,3.8rem); letter-spacing:-.04em }
+.eyebrow, .field, .contents h3 {
+  font:600 .75rem/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  letter-spacing:.105em;
+  text-transform:uppercase;
+  color:var(--accent);
+}
+.lead .eyebrow { margin:0 0 1.25rem }
+.lead > p:not(.eyebrow) { margin:1.25rem 0 1.8rem; max-width:30em; color:var(--quiet); font-size:1.08rem }
+.paths { gap:1rem; flex-wrap:wrap }
+.primary, .secondary, .run {
+  display:inline-block;
+  padding:.72rem 1.08rem;
+  border-radius:5px;
+  line-height:1.45;
+  font-size:.94rem;
+  font-weight:570;
+}
+.primary { color:white; background:#164f76; border:1px solid #164f76 }
+.secondary { background:transparent; border:1px solid #9fb9c9; color:#154f76 }
+.primary:hover { color:white; background:#0e3753 }
+.secondary:hover, .run:hover { background:#e3eef5; color:#09395d; border-color:#477999 }
+.cover figure { width:min(100%,490px); justify-self:center; margin-top:-1.25rem }
+.cover img { display:block; width:100%; height:auto }
+.cover figcaption { text-align:center; color:var(--quiet); font:italic 1.02rem/1.45 var(--serif) }
+.cover figcaption a { display:inline-block; margin-top:.28rem; font:550 .83rem/1.5 system-ui,sans-serif }
+.cover figcaption span { display:block }
+.contents { padding-top:2.8rem; padding-bottom:4rem; row-gap:3.5rem }
+.contents section { scroll-margin-top:1.4rem; min-width:0 }
+.contents h2 { font-size:2.22rem; letter-spacing:-.036em; padding-bottom:1rem; border-bottom:1px solid #879ba8 }
+.contents h3 { font-size:.74rem; margin:1.7rem 0 .48rem; letter-spacing:.09em }
+.contents ol { padding:0; list-style:none }
+.contents li { padding:.88rem 0; border-bottom:1px solid var(--rule); gap:.9rem }
+.number { align-self:baseline; color:#526c7f; font: .84rem/1.55 ui-monospace, monospace }
+.title { flex:1; color:var(--ink); font-weight:520; line-height:1.42 }
+.title:hover { color:var(--accent); text-decoration:underline }
+.run, .intro { font-size:.8rem; text-align:center; min-width:3.2rem; padding:.26rem .55rem }
+.run { border:1px solid #c3d3dc }
+.intro { color:var(--quiet) }
+#investigations li { padding:1.55rem 0 }
+#investigations .title { display:block; font: 1.36rem/1.24 var(--serif); letter-spacing:-.02em }
+.field { display:block; margin-bottom:.48rem; letter-spacing:.085em; font-size:.72rem }
+.note { font-size:.92rem; color:var(--quiet); margin:1.6rem 0 }
+footer { flex-wrap:wrap; padding:1.6rem 0 2.3rem; border-top:1px solid var(--rule); font-size:.88rem }
+footer a:first-child { margin-right:auto }
+.reading, .source { max-width:48rem; width:91%; margin:2.5rem auto 4.5rem; overflow-wrap:anywhere }
+.reading { font-size:1.085rem; line-height:1.76 }
+.reading h1 { font-size:clamp(2.2rem,4.3vw,3.28rem); margin:.52em 0 .62em }
+.reading h2 { font-size:1.88rem; margin:1.6em 0 .6em; letter-spacing:-.027em }
+.reading h3 { font-size:1.4rem; margin-top:1.6em }
+.reading p, .reading ul { margin:1.1em 0 }
+.reading strong { font-weight:620 }
+.reading li { margin:.65rem 0 }
+.reading a { text-decoration-color:#7ba1b9 }
+.reading a[href*="arxiv.org"] { font-size:.92em }
+.utility .primary { font-size:.9rem; padding:.5rem .84rem }
+.pager { border-top:1px solid var(--rule); margin-top:2.7rem; padding-top:1.3rem; font-size:.93rem }
+.pager a:last-child { text-align:right }
+.reading figure { margin:2rem 0 }
+.reading figure img { display:block; width:auto; height:auto; max-width:100%; margin:auto }
+.reading figure a { display:block }
+.reading figcaption { font:1rem/1.6 var(--serif); color:var(--quiet); border-bottom:1px solid var(--rule); padding:.85rem 0 }
+.reading figcaption::before { content:"Fig. 1"; margin-right:.45rem; font-weight:bold; color:var(--ink) }
+.reading figcaption em { font-style:normal }
+.source { max-width:72rem }
+.source h1 { font:550 1.3rem/1.4 ui-monospace,monospace }
+pre { font-size:.91rem; background:var(--faint); padding:1rem; border-left:3px solid #6790a9; overflow-x:auto; line-height:1.6 }
+code { font-family:ui-monospace, "SFMono-Regular", Menlo, monospace; font-size:.9em }
+pre code { font-size:inherit }
+table { display:block; width:max-content; max-width:100%; overflow-x:auto; border-collapse:collapse; margin:1.8rem auto; font-size:.94rem; font-variant-numeric:tabular-nums }
+th,td { padding:.52rem .75rem; text-align:left; border-bottom:1px solid var(--rule); line-height:1.45 }
+th { font-weight:600; border-block:1px solid #7d95a4 }
+tr:last-child td { border-bottom-color:#7d95a4 }
+mjx-container { position:relative }
+mjx-container > mjx-assistive-mml { left:0; top:0; max-width:1px }
+mjx-container[display="true"] { overflow-x:auto; overflow-y:hidden; padding:.38rem 0 }
+@media (max-width:960px) {
+  .bar nav { gap:1rem }
+  .paths { gap:.6rem }
+  .paths a { font-size:.86rem; padding:.66rem .75rem }
+  .contents { column-gap:4% }
+  .cover figcaption { font-size:.95rem; text-wrap:balance }
+}
+@media (max-width:780px) {
+  .wrap, .reading { width:min(90%,39rem) }
+  .cover, .contents { grid-template-columns:1fr }
+  .cover figure { width:min(82%,360px); margin:1.45rem auto 0 }
+  .cover h1 { max-width:17em; font-size:clamp(2.1rem,7.4vw,2.85rem) }
+  .cover { padding-block:2.25rem 1.8rem }
+  .lead .eyebrow { margin-bottom:1rem }
+  .lead > p:not(.eyebrow) { font-size:1rem; margin:1.15rem 0 1.3rem }
+  .bar { flex-wrap:wrap; row-gap:.85rem }
+  .bar nav { font-size:.88rem }
+  .reading { font-size:1rem; margin-top:1.6rem }
+  .reading ol, .reading ul { padding-left:1.28em }
+  .utility { gap:.5rem }
+  .utility .primary { font-size:.82rem; padding:.5rem .65rem }
+  .reading h2 { font-size:1.6rem }
+  .reading h1 { font-size:2.12rem }
+  .contents { padding-top:2.25rem }
+  .contents h2 { font-size:2rem }
+  .contents li { gap:.65rem }
+  footer { gap:.65rem 1rem }
+  pre { font-size:.82rem }
+  .reading a, .reading code { overflow-wrap:anywhere }
+  .reading li mjx-container:not([display="true"]) { font-size:100% !important }
+}
+@media (max-width:575px) {
+  .bar nav { width:100%; justify-content:space-between }
+  .brand { font-size:1.22rem }
+  .paths a { font-size:.81rem; padding:.64rem }
+  .paths { gap:.52rem }
+  .contents .title { font-size:.94rem }
+  .contents h3 { font-size:.69rem }
+  .reading figcaption { font-size:.96rem }
+  .reading figcaption::after { content:" Open the figure to enlarge it."; font-style:italic }
+}
+@media print {
+  header,footer,.paths,.utility,.pager,.skip,.run { display:none }
+  body, .reading { font-size:11pt; color:black; max-width:none; width:100% }
+  figure, table, pre { break-inside:avoid }
+  a { color:inherit }
+}

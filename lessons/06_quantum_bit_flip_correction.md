@@ -12,7 +12,7 @@ $$
 \longrightarrow \alpha|000\rangle+\beta|111\rangle .
 $$
 
-The last expression stores one **logical qubit**, the original two amplitudes shared across three physical wires. Its basis states are $|0_L\rangle=|000\rangle$ and $|1_L\rangle=|111\rangle$. In either term all three digits agree. A clean transmission therefore gives agreement for both neighboring pairs. [Roffe, §3.1, pp. 8–9](https://arxiv.org/pdf/1907.11157v1#page=8)
+The last expression stores one **logical qubit**, the original two amplitudes shared across three physical wires. Its basis states are $|0_L\rangle=|000\rangle$ and $|1_L\rangle=|111\rangle$. In either term all three digits agree. A clean transmission therefore gives agreement for both neighboring pairs. [Roffe, §3.1, pp. 8 to 9](https://arxiv.org/pdf/1907.11157v1#page=8)
 
 ## What does a middle-wire flip look like to the helpers?
 
@@ -27,7 +27,7 @@ Suppose at most one $X$ (bit flip) occurred. A flip on wire 2 changes 000 to 010
 | $X_2$ | $\alpha\lvert010\rangle+\beta\lvert101\rangle$ | 11 | Flip wire 2 |
 | $X_3$ | $\alpha\lvert001\rangle+\beta\lvert110\rangle$ | 01 | Flip wire 3 |
 
-Both pairs disagree in 010, and both disagree in 101. The full state after the checks is $(\alpha|010\rangle+\beta|101\rangle)|11\rangle_{\rm helpers}$. Reading the helpers tells us where to act and preserves both data amplitudes. A second $X_2$ returns 010 to 000 and 101 to 111. This restores the encoded state for any $\alpha,\beta$, including the encoded plus state $|+_L\rangle=(|000\rangle+|111\rangle)/\sqrt2$. [Roffe, §3.1, Fig. 3 and Table 2, p. 9](https://arxiv.org/pdf/1907.11157v1#page=9)
+Both pairs disagree in 010, and both disagree in 101. The full state after the checks is $(\alpha|010\rangle+\beta|101\rangle)|11\rangle_{\mathrm{helpers}}$. Reading the helpers tells us where to act and preserves both data amplitudes. A second $X_2$ returns 010 to 000 and 101 to 111. This restores the encoded state for any $\alpha,\beta$, including the encoded plus state $|+_L\rangle=(|000\rangle+|111\rangle)/\sqrt2$. [Roffe, §3.1, Fig. 3 and Table 2, p. 9](https://arxiv.org/pdf/1907.11157v1#page=9)
 
 The [correction notebook](https://shahpoll.github.io/QEC/experiments/06_quantum_bit_flip_correction.html) starts with **Plus** as the **Input state** and **No error** under **Error after encoding**. **X on 1**, **X on 2**, and **X on 3** let us compare the three locations. **Reveal syndrome and recovery** shows what the receiver does given only the two helper readings.
 
@@ -51,7 +51,7 @@ For a general input, the two errors together with the mistaken recovery flip all
 
 ## A phase flip that passes both checks
 
-With **Plus** as input, **Z on 1** changes the sign of the 111 amplitude. The encoded plus state becomes $(|000\rangle-|111\rangle)/\sqrt2=|-_L\rangle$, the encoded minus state. The relative phase has changed, yet the digits still agree in each term. The helpers read 00 and the rule leaves the wires alone. [Roffe, §3.2, Eq. (28), p. 10](https://arxiv.org/pdf/1907.11157v1#page=10) · [Spencer et al., §3.2, Eqs. (3.21)–(3.22), pp. 21–22](https://arxiv.org/pdf/2605.29137v1#page=21)
+With **Plus** as input, **Z on 1** changes the sign of the 111 amplitude. The encoded plus state becomes $(|000\rangle-|111\rangle)/\sqrt2=|-_L\rangle$, the encoded minus state. The relative phase has changed, yet the digits still agree in each term. The helpers read 00 and the rule leaves the wires alone. [Roffe, §3.2, Eq. (28), p. 10](https://arxiv.org/pdf/1907.11157v1#page=10) · [Spencer et al., §3.2, Eqs. (3.21) to (3.22), pp. 21 to 22](https://arxiv.org/pdf/2605.29137v1#page=21)
 
 How could we detect that sign? Undo the encoder by applying CNOT from wire 1 to wire 3 and then from wire 1 to wire 2. The two encoded terms return to 000 and 100, leaving $|-\rangle$ on wire 1 and 00 on the others. A final $H$ on wire 1 followed by a 0/1 measurement gives 1 with certainty. The clean plus input would give 0 in the same test. This final measurement uses the decoded data wire itself to check a **known preparation**. [Lesson 2, reading the relative sign](02_relative_phase.md)
 

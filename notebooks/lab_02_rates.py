@@ -46,29 +46,98 @@ def _(mo):
 
 
 @app.cell(hide_code=True)
-def _(bit_flips, counts, mo, percent, reveal):
+def _(bit_flips, mo):
+    def probability_plot(p, encoded):
+        """Draw both model predictions and the two outcomes at the selected p."""
+        ink, blue, red = "#192a38", "#175b91", "#b64725"
+        left, top, width, height = 66, 49, 480, 294
+        bottom, right = top + height, left + width
+
+        def x(probability):
+            return left + 2 * width * probability
+
+        def y(probability):
+            return bottom - 2 * height * probability
+
+        def bare_marker(cx, cy):
+            return (f'<circle cx="{cx:.2f}" cy="{cy:.2f}" r="7.5" fill="white" '
+                    f'stroke="{red}" stroke-width="2.8"/>')
+
+        def shor_marker(cx, cy):
+            return (f'<path d="M{cx:.2f} {cy:.2f}m0 -6l6 6 -6 6 -6 -6Z" '
+                    f'fill="{blue}" stroke="white" stroke-width="1.2"/>')
+
+        summary = (f"At a flip probability of {p:.1%}, detector 1 has probability "
+                   f"{p:.5%} on the bare wire and {encoded:.5%} with Shor recovery.")
+        parts = [
+            '<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 570 410" '
+            f'width="100%" aria-label="{summary}" font-family="STIX Two Text, Times New Roman, serif" '
+            f'font-size="18" fill="{ink}">',
+            '<title>Wrong Y outcome after one storage interval</title>',
+            f'<desc>{summary} The open circle and solid diamond follow the slider.</desc>',
+            '<rect width="570" height="410" fill="white"/>',
+            f'<path d="M86 22h52" stroke="{red}" stroke-dasharray="7 5" stroke-width="2.4"/>',
+            bare_marker(112, 22),
+            '<text x="148" y="28">Bare wire</text>',
+            f'<path d="M325 22h52" stroke="{blue}" stroke-width="2.8"/>',
+            shor_marker(351, 22),
+            '<text x="387" y="28">Shor code</text>',
+        ]
+        for tick in range(0, 51, 10):
+            tx, ty = x(tick / 100), y(tick / 100)
+            if 0 < tick < 50:
+                parts.append(f'<path d="M{tx} {top}v{height} M{left} {ty}h{width}" '
+                             'stroke="#dce4e9" fill="none"/>')
+            parts.extend([
+                f'<path d="M{tx} {bottom}v6 M{left} {ty}h-6" stroke="{ink}" stroke-width="1.4"/>',
+                f'<text x="{tx}" y="{bottom + 25}" text-anchor="middle">{tick}</text>',
+                f'<text x="{left - 12}" y="{ty + 6}" text-anchor="end">{tick}</text>',
+            ])
+        # Two hundred equal intervals include every half-percent slider setting.
+        curve = " ".join(f"{x(i/400):.2f},{y(bit_flips.rate(i/400)):.2f}" for i in range(201))
+        cross = bit_flips.crossing()
+        parts.extend([
+            f'<rect x="{left}" y="{top}" width="{width}" height="{height}" '
+            f'fill="none" stroke="{ink}" stroke-width="1.3"/>',
+            '<text x="306" y="398" font-size="20" text-anchor="middle">'
+            'Flip probability per wire, <tspan font-style="italic">p</tspan> (%)</text>',
+            '<text transform="translate(20 196) rotate(-90)" font-size="20" text-anchor="middle">'
+            'Probability of <tspan font-style="italic">Y</tspan> = −1 (%)</text>',
+            f'<path d="M{x(p):.2f} {top}V{bottom}" stroke="#637580" '
+            'stroke-width="1.5" stroke-dasharray="3 4"/>',
+            f'<path d="M{left} {bottom}L{right} {top}" stroke="{red}" '
+            'stroke-width="2.5" stroke-dasharray="8 5"/>',
+            f'<polyline points="{curve}" fill="none" stroke="{blue}" stroke-width="2.8"/>',
+            f'<path d="M{x(cross)+5:.2f} {y(cross)+5:.2f}L240 301H259" '
+            f'stroke="{ink}" stroke-width="1.3" fill="none"/>',
+            '<text x="268" y="307" stroke="white" stroke-width="5" paint-order="stroke">'
+            f'Equal risk at <tspan font-style="italic">p</tspan> ≈ {cross:.3%}</text>',
+            bare_marker(x(p), y(p)),
+            shor_marker(x(p), y(encoded)),
+            '</svg>',
+        ])
+        return mo.Html('<div style="width:100%;max-width:570px;margin:auto">' + "".join(parts) + "</div>")
+
+    return (probability_plot,)
+
+
+@app.cell(hide_code=True)
+def _(bit_flips, counts, mo, percent, probability_plot, reveal):
     p = percent.value / 100
     by_blocks = bit_flips.rate(p)
     by_patterns = bit_flips.weighted_rate(p, counts)
     if reveal.value:
-        _labels = [("Bare", p, "#b44c33"), ("Encoded", by_patterns, "#00847e")]
-        _bars = "".join(
-            f'<div style="display:grid;grid-template-columns:5em 1fr 7em;align-items:center;gap:.6em;margin:1em 0">'
-            f'<b>{name}</b><div style="background:#8793a326;border-radius:4px">'
-            f'<div style="background:{color};height:1em;width:{200*rate:.6f}%;border-radius:4px"></div>'
-            f'</div><span>{rate:.5%}</span></div>'
-            for name, rate, color in _labels
-        )
         _verdict = ("The routes tie." if abs(by_patterns - p) < 1e-12 else
                     "Encoding reduces the risk." if by_patterns < p else "The bare wire has lower risk.")
         _panel = mo.vstack([
-            mo.md("### Probability of detector 1 · scale from 0 to 50%"),
-            mo.Html(_bars),
+            mo.md(f"**{_verdict}** Detector 1 has probability **{p:.5%}** on the bare wire "
+                  f"and **{by_patterns:.5%}** after Shor recovery."),
+            probability_plot(p, by_patterns),
             mo.md(f"""
-            **{_verdict}** Counting odd numbers of affected blocks gives **{by_blocks:.8%}**.
+            Counting odd numbers of affected blocks gives **{by_blocks:.8%}**.
             Summing the weights of all 512 patterns gives **{by_patterns:.8%}**.
 
-            Try 13.5% and 14%. Which route wins at each setting? The reading shows how to find the crossing more precisely.
+            Try 13.5% and 14%. Which route wins at each setting?
             """)
         ])
     else:
@@ -82,7 +151,7 @@ def _(mo):
     mo.md(r"""
     These probabilities assume one storage interval and perfect checks.
     Which assumption would fail if gates could also cause errors?
-    [Roffe, §4.6, Eqs. (43)–(44), p. 15](https://arxiv.org/pdf/1907.11157v1#page=15)
+    [Roffe, §4.6, Eqs. (43) and (44), p. 15](https://arxiv.org/pdf/1907.11157v1#page=15)
     """)
     return
 

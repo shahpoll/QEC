@@ -35,7 +35,7 @@ $$
 L(p)=3b(1-b)^2+b^3 .
 $$
 
-These formulas are our calculation for this decoder, using [Roffe's codewords and checks, §4.6, Eqs. (43)–(44) and Table 4](https://arxiv.org/pdf/1907.11157v1#page=15). For small $p$, $b$ starts with $3p^2$ and $L$ starts with $9p^2$. The 9 comes from the nine damaging pairs we counted in Investigation 1.
+These formulas are our calculation for this decoder, using [Roffe's codewords and checks, §4.6, Eqs. (43) to (44) and Table 4](https://arxiv.org/pdf/1907.11157v1#page=15). For small $p$, $b$ starts with $3p^2$ and $L$ starts with $9p^2$. The 9 comes from the nine damaging pairs we counted in Investigation 1.
 
 ## Counting another way
 
@@ -49,7 +49,9 @@ Every particular pattern of weight $w$ has probability $p^w(1-p)^{9-w}$. Multipl
 
 We also ran all 512 patterns through the full nine-wire simulator. The recovered state's squared overlap with the original encoded $|{+i}\rangle$ agreed with the predicted success or failure for each pattern to within $10^{-12}$. We applied the final basis change in the simulation as well. The predicted probability of detector 1 agreed for every pattern to the same tolerance. For these errors the recovered message is either the original or its orthogonal partner.
 
-![Wrong Y outcome probability versus flip probability for a bare wire and Shor recovery. The curves cross near 0.13514.](figure.svg)
+![A bare wire and Shor recovery give equal error probability near 0.13514.](figure.svg)
+
+*Probability of the wrong $Y$ outcome for the same input. The solid line is the block prediction $L(p)$, circles show selected values from the weighted sum of 512 patterns and the dashed line is the bare probability $p$. The inset resolves their difference near the interior crossing.*
 
 | $p$ | Bare wire | Encoded, by blocks | Encoded, by patterns |
 | ---: | ---: | ---: | ---: |

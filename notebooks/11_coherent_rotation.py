@@ -133,11 +133,16 @@ def _(angle, branches, clean_bits, grouped, math, mo, original, reveal, shor_cod
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    ### How much can a sample of 100 vary?
+    ### How much can a sample vary?
 
-    Every trial begins with a fresh encoded qubit. At 60°, how often should
-    100 trials give the $Y_5$ record on average? A **sample seed** is the
-    number Python uses to start a reproducible sequence of simulated trials.
+    Every trial begins with a fresh encoded qubit. The sample uses the
+    angle selected above. To reproduce the worked example, set **Rotation
+    angle (degrees)** to **60**, **Number of trials** to **100** and
+    **Sample seed** to **7**. How many $Y_5$ records do you expect on average?
+
+    The seed starts a reproducible sequence of simulated trials. Keep the
+    angle and trial count fixed and change the seed. Which column should
+    stay the same?
     """)
     return
 
@@ -157,7 +162,7 @@ def _(mo):
 
 
 @app.cell(hide_code=True)
-def _(branches, clean_bits, grouped, mo, random, seed, show_counts, trials, y_bits):
+def _(angle, branches, clean_bits, grouped, mo, random, seed, show_counts, trials, y_bits):
     if show_counts.value:
         _n = int(trials.value)
         _rng = random.Random(int(seed.value))
@@ -172,11 +177,11 @@ def _(branches, clean_bits, grouped, mo, random, seed, show_counts, trials, y_bi
             _chance = branches[_bits][0] if _bits in branches else 0
             _rows.append(f"| {grouped(_bits)} | {_n * _chance:.2f} | {_sample.count(_bits)} |")
         _display = mo.vstack([
-            mo.md(f"**{_n} simulated trials, seed {seed.value}.** A new seed samples the same probabilities again."),
+            mo.md(f"### Sample at {angle.value}°\n\n{_n} simulated trials, seed {seed.value}."),
             mo.md("\n".join(_rows)),
         ])
     else:
-        _display = mo.md("How close will this sample come to the average? The same angle, trial count, and seed reproduce the same counts.")
+        _display = mo.md(f"The current angle is **{angle.value}°**. How close will this sample come to the average?")
     _display
     return
 
@@ -186,8 +191,8 @@ def _(mo):
     mo.md(r"""
     The wire-5 calculation applies the Pauli expansion and syndrome
     measurement from the papers to a rotation of one chosen qubit.
-    [Roffe, §2.2, Eqs. (6)–(8), p. 4](https://arxiv.org/pdf/1907.11157v1#page=4)
-    · [Devitt, Munro and Nemoto, §IX.A, Eqs. (59)–(60), p. 17](https://arxiv.org/pdf/0905.2794v4#page=17)
+    [Roffe, §2.2, Eqs. (6) to (8), p. 4](https://arxiv.org/pdf/1907.11157v1#page=4)
+    · [Devitt, Munro and Nemoto, §IX.A, Eqs. (59) to (60), p. 17](https://arxiv.org/pdf/0905.2794v4#page=17)
     """)
     return
 

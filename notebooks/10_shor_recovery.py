@@ -19,15 +19,16 @@ def _(mo):
     mo.md(r"""
     # Lesson 10 · How precisely must we locate an error to repair it?
 
-    We encode one qubit across wires **1–3**, **4–6**, and **7–9**. Within a
+    We encode one qubit across wires **1 to 3**, **4 to 6**, and **7 to 9**. Within a
     clean block only the words 000 and 111 occur. The relative sign between
-    them labels the two block states. Neighboring blocks agree in sign for
-    either logical basis state.
+    them distinguishes $G_+$ from $G_-$, the two block states from Lesson 9.
+    Neighboring blocks agree in sign for either logical basis state.
 
     Eight helpers check those agreements. The first setting, the identity
     ($I$), leaves the encoded minus input untouched. What readings should a
-    clean channel give? What changes if $X$, $Z$, or $Y$ acts on wire 5
-    before those ideal checks?
+    clean channel give? Then try one **Pauli error** on wire 5 before the
+    ideal checks. A bit flip $X$ changes a digit, a phase flip $Z$ changes
+    a block sign and $Y=iXZ$ does both. Which helpers will respond?
 
     | Block 1 | Block 2 | Block 3 | Signs of blocks |
     | --- | --- | --- | --- |
@@ -132,8 +133,14 @@ def _(mo):
     What if one of us picks $Y$ on wire 5 and shares only the four pairs?
     Could the other find both recovery gates? Roffe tabulates the $X$ and
     $Z$ errors. The $Y$ case combines their two kinds of disagreement.
-    [Roffe, §4.6, Eqs. (43)–(44), p. 15](https://arxiv.org/pdf/1907.11157v1#page=15)
+    [Roffe, §4.6, Eqs. (43) to (44), p. 15](https://arxiv.org/pdf/1907.11157v1#page=15)
     · [Table 4 and recovery example, p. 16](https://arxiv.org/pdf/1907.11157v1#page=16)
+
+    **Beyond one wire.** The code distance is the fewest wires a Pauli
+    error must affect to change a logical state while passing every check.
+    This notebook lets us disturb one wire at a time. On paper, try
+    flipping all three digits of the first block. What happens to $G_+$
+    and $G_-$? How could a plus input reveal a change that zero hides?
     """)
     return
 

@@ -10,7 +10,7 @@ $$
 \alpha|00\rangle+\beta|11\rangle.
 $$
 
-One qubit's worth of information now lives in the pair. For a plus input we recover the Bell pair from [Lesson 3](03_two_wires.md). The two allowed strings, 00 and 11, contain an even number of ones. We call that **even parity**. The other two strings, 01 and 10, each contain one 1 and have **odd parity**. For a pair of wires, asking about parity amounts to asking whether their digits agree. [Roffe, §3, Eqs. (12)–(16), p. 6](https://arxiv.org/pdf/1907.11157v1#page=6)
+One qubit's worth of information now lives in the pair. For a plus input we recover the Bell pair from [Lesson 3](03_two_wires.md). The two allowed strings, 00 and 11, contain an even number of ones. We call that **even parity**. The other two strings, 01 and 10, each contain one 1 and have **odd parity**. For a pair of wires, asking about parity amounts to asking whether their digits agree. [Roffe, §3, Eqs. (12) to (16), p. 6](https://arxiv.org/pdf/1907.11157v1#page=6)
 
 ## What does the helper record?
 

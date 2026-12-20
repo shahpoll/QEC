@@ -17,7 +17,7 @@ def _(mo):
     mo.md(r"""
     # Investigation 1 · Can every check pass after a bad repair?
 
-    Encode one message on wires **1–3, 4–6, 7–9**. Start clean. Add $X$ flips
+    Encode one message on wires **1 to 3, 4 to 6, 7 to 9**. Start clean. Add $X$ flips
     after encoding and keep every check ideal. For each block compare left
     with middle, then middle with right. The final two bits compare block
     signs. A 1 means disagreement.
@@ -84,7 +84,7 @@ def _(mo):
     mo.md(r"""
     We score a known message only after choosing the repair from the syndrome.
     The fidelity is the squared overlap with the original encoded state.
-    [Roffe, §4.6, Eq. (43) and Table 4, pp. 15–16](https://arxiv.org/pdf/1907.11157v1#page=15)
+    [Roffe, §4.6, Eq. (43) and Table 4, pp. 15 and 16](https://arxiv.org/pdf/1907.11157v1#page=15)
     """)
     return
 

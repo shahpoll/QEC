@@ -13,7 +13,7 @@ Disturb only wires 1, 2 and 3, the **first block**, once between encoding and th
 - **Coherent rotation.** Apply the same $R_X(\theta)=cI-isX$ to each of the three wires. Keep the angle and its sign fixed from trial to trial.
 - **Random flips.** On each of the same three wires independently, apply $X$ with probability $p=s^2$ and leave it alone with probability $1-p$.
 
-Why match them this way? On a separate single wire starting at $|0\rangle$, both models give detector 1 with probability $p$ in the 0/1 basis. The rotation gives that outcome an amplitude $-is$. The random model chooses a definite operation on each trial. [Greenbaum and Dutton, §I.B, Eqs. (2)–(3), p. 2](https://arxiv.org/pdf/1612.03908v2#page=2) describe both operations. We apply them in separate experiments.
+Why match them this way? On a separate single wire starting at $|0\rangle$, both models give detector 1 with probability $p$ in the 0/1 basis. The rotation gives that outcome an amplitude $-is$. The random model chooses a definite operation on each trial. [Greenbaum and Dutton, §I.B, Eqs. (2) to (3), p. 2](https://arxiv.org/pdf/1612.03908v2#page=2) describe both operations. We apply them in separate experiments.
 
 Use [Lesson 10's recovery](../../lessons/10_shor_recovery.md). Measure digit agreements for neighboring pairs within each block, starting with (1, 2) and (2, 3), then the two joint sign comparisons across neighboring blocks. Only the first two bits can change here. The other digit checks act on untouched wires, and our errors commute with both sign checks, which are products of $X$ gates. Recovery sees only the eight measured bits.
 
@@ -30,7 +30,7 @@ Label a pattern by the wires flipped. For example, `23` means $X_2X_3$. The firs
 | 11 | 2 | 13 | $X_2$ |
 | 01 | 3 | 12 | $X_3$ |
 
-In each row recovery cancels A. For B it leaves $X_1X_2X_3$. This exchanges 000 and 111 in the first block. Their sum stays fixed and their difference changes sign. Thus the encoded zero stays fixed and the encoded one picks up a minus sign. This is a **logical $Z$**, a phase flip of the stored message. Our plus input becomes $|-\rangle=(|0\rangle-|1\rangle)/\sqrt{2}$ after decoding in case B. [Roffe, §4.6, Eq. (43) and Table 4, pp. 15–16](https://arxiv.org/pdf/1907.11157v1#page=15) give the codewords and single-error readings.
+In each row recovery cancels A. For B it leaves $X_1X_2X_3$. This exchanges 000 and 111 in the first block. Their sum stays fixed and their difference changes sign. Thus the encoded zero stays fixed and the encoded one picks up a minus sign. This is a **logical $Z$**, a phase flip of the stored message. Our plus input becomes $|-\rangle=(|0\rangle-|1\rangle)/\sqrt{2}$ after decoding in case B. [Roffe, §4.6, Eq. (43) and Table 4, pp. 15 to 16](https://arxiv.org/pdf/1907.11157v1#page=15) give the codewords and single-error readings.
 
 For the rotations, multiply one factor $-is$ for each flipped wire and one $c$ for each untouched wire. Within a row the two terms stay together. Before normalizing, their decoded state is $A|+\rangle+B|-\rangle$, where $A$ and $B$ now denote the corresponding amplitudes.
 
@@ -45,7 +45,7 @@ $$
 P(X=-1)=s^6+3s^4c^2=p^3+3p^2(1-p).
 $$
 
-This calculation by hand adapts [Huang, Doherty and Flammia, §III, Eqs. (15)–(21), pp. 6–7](https://arxiv.org/pdf/1805.08227v2#page=6). Their repetition code uses physical $Z$ errors and $XX$ checks. Exchanging $X$ and $Z$ gives the digit checks in our block. Their angle in Eq. (15) is our half-angle. We identified the logical action separately using Shor's codewords.
+This calculation by hand adapts [Huang, Doherty and Flammia, §III, Eqs. (15) to (21), pp. 6 to 7](https://arxiv.org/pdf/1805.08227v2#page=6). Their repetition code uses physical $Z$ errors and $XX$ checks. Exchanging $X$ and $Z$ gives the digit checks in our block. Their angle in Eq. (15) is our half-angle. We identified the logical action separately using Shor's codewords.
 
 ## Which detector can see the relative phase?
 
@@ -71,6 +71,10 @@ At $60^\circ$ the calculation by hand and the nine-wire simulation agreed to wit
 | Each other possible record | 3/16 | 3/16 |
 | Decoded $P(X=-1)$ | 5/32 | 5/32 |
 | Decoded $P(Y=+1)$ | 0.662380 | 0.500000 |
+
+![The X probabilities coincide. The Y probability for a rotation moves above or below one half when the angle changes sign.](figure.svg)
+
+*Decoded measurements of a logical plus input after one round. Lines give the analytical predictions and symbols show the state-vector calculation with all outcomes included. In (a) both models coincide. In (b) only the coherent rotation gives a signal that changes sign relative to one half.*
 
 Reverse the angle to $-60^\circ$. The first three rows stay fixed. The last probability for rotations drops to **0.337620**. This sign reversal is a way to check the phase convention. At $0^\circ$ and $180^\circ$ the two models agree in both bases. At $180^\circ$ all three wires flip, so all checks pass even as the message changes.
 

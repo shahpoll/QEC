@@ -1,4 +1,4 @@
-"""Check the ideal nine-wire experiments in Lessons 9–11.
+"""Check the ideal nine-wire experiments in Lessons 9 to 11.
 
 Prepare one logical qubit, change the data after encoding, then measure
 the eight checks. Only the measured bits may guide the recovery.
@@ -8,7 +8,7 @@ Run from the project folder with
 """
 
 import unittest
-from itertools import product
+from itertools import combinations, product
 from math import cos, radians, sin, sqrt
 
 from notebooks import shor_code as shor
@@ -68,7 +68,7 @@ class ShorCodeTests(unittest.TestCase):
         expected = encoding_by_hand(alpha, beta)
         self.assertAlmostEqual(shor.fidelity(expected, state), 1, delta=TOLERANCE)
 
-        # Decoding should leave wires 2–9 in zero. Both message amplitudes
+        # Decoding should leave wires 2 to 9 in zero. Both message amplitudes
         # may acquire the same overall phase, which cancels in this overlap.
         decoded = shor.decode(state)
         self.assert_normalized(decoded)
@@ -127,6 +127,25 @@ class ShorCodeTests(unittest.TestCase):
                         repaired = self.recover_definite_syndrome(damaged, bits, steps)
                         self.assert_message(repaired, alpha, beta)
 
+    def test_only_same_block_z_pairs_pass_all_checks_on_two_wires(self):
+        # Check Lesson 10's argument on 36 wire pairs with 9 Pauli choices each.
+        # The only undetected pairs act trivially on both logical codewords.
+        for name in ("zero", "one", "plus"):
+            alpha, beta = INPUTS[name]
+            encoded = shor.encode(alpha, beta)
+            for first, second in combinations(range(1, 10), 2):
+                same_block = (first - 1) // 3 == (second - 1) // 3
+                for gate1, gate2 in product("XYZ", repeat=2):
+                    with self.subTest(message=name, first=(gate1, first), second=(gate2, second)):
+                        damaged = shor.pauli(encoded, gate1, first)
+                        damaged = shor.pauli(damaged, gate2, second)
+                        outcomes = shor.measure_syndromes(damaged)
+                        self.assertEqual(len(outcomes), 1)
+                        harmless = same_block and gate1 == gate2 == "Z"
+                        self.assertEqual(CLEAN in outcomes, harmless)
+                        if harmless:
+                            self.assert_message(damaged, alpha, beta)
+
     def test_one_block_flip_can_hide_a_logical_phase_error(self):
         # Beyond the one-wire guarantee, XXX on the first block exchanges
         # 000 and 111. It preserves G+ and negates G− in Eq. (43).
@@ -144,7 +163,7 @@ class ShorCodeTests(unittest.TestCase):
                 self.assertAlmostEqual(observed, fidelity, delta=TOLERANCE)
 
     def test_wire_five_rotation_and_each_recovered_branch(self):
-        # Lesson 11 applies Devitt, Munro and Nemoto, §IX.A, Eqs. (59)–(60)
+        # Lesson 11 applies Devitt, Munro and Nemoto, §IX.A, Eqs. (59) to (60)
         # and footnote 7, https://arxiv.org/pdf/0905.2794v4#page=17
         # The identity and Y5 have distinct records, so their probabilities
         # are the squared magnitudes of the two coefficients.

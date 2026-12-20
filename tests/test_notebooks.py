@@ -7,6 +7,7 @@ import re
 import sys
 from types import SimpleNamespace
 import unittest
+from xml.etree import ElementTree as ET
 
 from notebooks import lattice
 
@@ -141,6 +142,13 @@ class IntroductoryLessons(unittest.TestCase):
         self.assertIn("00 11 00 11", page)
         self.assertIn("X on wire 5 then Z on wire 4", page)
 
+    def test_sample_heading_follows_rotation(self):
+        for angle in (0, 37, 90, 180):
+            with self.subTest(angle=angle):
+                page, _ = run_notebook("11_coherent_rotation", angle=angle, reveal=False,
+                                       trials="20", seed="7", show_counts=True)
+                self.assertIn(f"Sample at {angle}°", page)
+
     def test_rotation_sample_is_distinct_from_expectation(self):
         page, _ = run_notebook("11_coherent_rotation", angle=60, reveal=True, trials="100",
                                seed="7", show_counts=True)
@@ -171,11 +179,39 @@ class NotebookTests(unittest.TestCase):
             self.assertAlmostEqual(result["detector"], detector, delta=1e-12)
 
     def test_rate_change(self):
-        for percent, expected in [(1, 0.0008934673), (10, 0.079383808), (20, 0.251603456)]:
-            page, result = run("02_rates", percent=percent, reveal=True)
-            self.assertAlmostEqual(result["by_patterns"], expected, delta=1e-10)
-            self.assertIn(f"{expected:.5%}", page)
-            self.assertIn("Encoding reduces" if percent < 13 else "lower risk", page)
+        # Use the actual probabilities, including the two slider values bracketing the crossing.
+        cases = [
+            (0, 0, "The routes tie."),
+            (1, 0.0008934673, "Encoding reduces the risk."),
+            (10, 0.079383808, "Encoding reduces the risk."),
+            (13.5, 0.134902501318, "Encoding reduces the risk."),
+            (14, 0.143489070864, "The bare wire has lower risk."),
+            (20, 0.251603456, "The bare wire has lower risk."),
+            (50, 0.5, "The routes tie."),
+        ]
+        for percent, expected, verdict in cases:
+            with self.subTest(percent=percent):
+                page, result = run("02_rates", percent=percent, reveal=True)
+                self.assertAlmostEqual(result["by_patterns"], expected, delta=1e-10)
+                self.assertAlmostEqual(result["by_blocks"], expected, delta=1e-10)
+                self.assertIn(f"{expected:.5%}", page)
+                self.assertIn(verdict, page)
+                svg = ET.fromstring(re.search(r"<svg.*?</svg>", page, re.S).group())
+                self.assertIn(f"{expected:.5%}", svg.get("aria-label"))
+                self.assertIn(f"{percent:.1f}%", svg.get("aria-label"))
+                self.assertIn("13.514%", "".join(svg.itertext()))
+                # The diamond follows the encoded curve and the circle follows the bare wire.
+                curve = svg.find("{*}polyline").get("points").split()
+                left, bottom = map(float, curve[0].split(","))
+                right, top = map(float, curve[-1].split(","))
+                x = left + (right - left) * percent / 50
+                y = bottom - (bottom - top) * expected / 0.5
+                bare = svg.findall("{*}circle")[-1]
+                self.assertAlmostEqual(float(bare.get("cx")), x, delta=.006)
+                self.assertAlmostEqual(float(bare.get("cy")), bottom - (bottom - top) * percent / 50,
+                                       delta=.006)
+                self.assertIn(f"{x:.2f},{y:.2f}", curve)
+                self.assertTrue(svg.findall("{*}path")[-1].get("d").startswith(f"M{x:.2f} {y:.2f}m"))
 
     def test_angle_change(self):
         for angle, expected in [(60, "0.662380"), (-60, "0.337620")]:
@@ -194,6 +230,10 @@ class NotebookTests(unittest.TestCase):
             page, result = run("05_lattice", path=path, reveal=True)
             self.assertEqual(result["errors"], edges)
             self.assertEqual(page.count("<svg"), 3)
+            diagrams = [ET.fromstring(s) for s in re.findall(r"<svg.*?</svg>", page, re.S)]
+            defects = len(result["result"]["syndrome"])
+            self.assertEqual([len(d.findall("{*}polygon")) for d in diagrams],
+                             [defects, defects, 0])
             self.assertEqual(result["result"]["logical"], path in {
                 "Closed row", "Closed column", "Other way around the row",
             })

@@ -17,7 +17,7 @@ Suppose we send 0. Flipping only the middle position gives 010, so the two zeros
 | 1 and 2 | 110 | 2 | 1 |
 | 1, 2, and 3 | 111 | 3 | 1 |
 
-One flip leaves two copies carrying the sent value, wherever it occurs. Two flips make the wrong value win. The disagreement in 110 still tells the receiver that something happened. With three flips, 111 is an allowed codeword, so even that warning disappears. Exchanging 0 and 1 throughout the table gives the same argument for a message of 1. [Roffe, §2, pp. 2–3](https://arxiv.org/pdf/1907.11157v1#page=2)
+One flip leaves two copies carrying the sent value, wherever it occurs. Two flips make the wrong value win. The disagreement in 110 still tells the receiver that something happened. With three flips, 111 is an allowed codeword, so even that warning disappears. Exchanging 0 and 1 throughout the table gives the same argument for a message of 1. [Roffe, §2, pp. 2 to 3](https://arxiv.org/pdf/1907.11157v1#page=2)
 
 The [repetition notebook](https://shahpoll.github.io/QEC/experiments/04_classical_repetition.html) shows an uncoded **Message bit** arriving safely on a perfect channel. For its three-bit transmission, **Flip position 1**, **Flip position 2**, and **Flip position 3** select exactly which bits change. **Show the vote** gives the receiver's count and decoded message.
 
